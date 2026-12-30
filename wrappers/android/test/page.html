@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="boq-page" content="1|1.0.0|1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; font-src 'self' data:; img-src 'self' data: blob:; connect-src %%SERVER%% blob: data:; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Test page</title>
+<style>body{margin:0;font:16px sans-serif;background:#fff}div.tall{height:150vh}#top{background:#0a0;height:8px}#low{position:fixed;left:0;right:0;bottom:0;height:8px;background:#a00}input,button,a{font-size:18px;margin:8px;display:block}</style>
+<script src="/lib/test-lib.js"></script>
+<script>%%HOST%%</script></head>
+<body><div id="top"></div><h1 id="h">page %%NAME%%</h1>
+<button id="b1" onclick="save('Bill.xls','excel bytes '+Date.now())">Excel</button>
+<input type="file" id="pick" accept=".csv,.xlsx" onchange="const f=this.files[0];this.value='';f.text().then(x=>{window.got=[f.name,x]})">
+<a id="wa" href="https://wa.me/9647500000000" target="_blank">WhatsApp</a><a id="other" href="https://example.com/">other</a>
+<div class="tall"></div><input id="last" placeholder="last field" autocomplete="off"><div id="low"></div>
+<script>
+var picked='', level=0, answers=[], MODE='%%MODE%%';
+function save(n,t){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'application/vnd.ms-excel'})); a.download=n; a.click(); }
+// Back: one level up; on the first page "no", then the phone may put the program away
+window.babyBack=function(){ if(level>0){ level--; return true; } return false; };
+if(MODE==='hang') setTimeout(function(){ for(;;); },1500);
+else if(MODE!=='silent'&&HOST) HOST.ready.then(function(){ return HOST.ask('started',{}); }).then(function(){ window.saidStarted=1; });
+</script></body></html>

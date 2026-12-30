@@ -1,0 +1,7 @@
+// limits of the whole server: 200 people waiting, 100 MB of history
+require('./lib.js').go(async L=>{ const {sql,is,up}=L;
+ await sql("insert into auth.users(id,email) select gen_random_uuid(),'w'||n||'@example.com' from generate_series(1,200) n"); const r=await up('one-more@example.com'); console.log('    '+JSON.stringify(r.b)); is('the 201st waiting account',[r.s,r.b.error_code||r.b.message||r.b.msg],[500,'too many accounts are waiting']); is('nothing half-made stays',(await sql("select count(*)::int n from auth.users where email='one-more@example.com'"))[0].n,'0');
+ await sql('update public.profiles set approved=true where id in (select id from public.profiles limit 1)'); is('room again',(await up('one-more@example.com')).s,'200');
+ // 150 MB of history, all young
+ await sql("insert into public.history(company,path,op,rev,old) select (select id from public.companies limit 1),'p/x','set',i,jsonb_build_object('t',(select string_agg(md5(i::text||g),'') from generate_series(1,300) g)) from generate_series(1,16000) i"); const s=async()=>(await sql('select round(sum(pg_column_size(old))/1048576.0) mb,min(rev)::int first,max(rev)::int last from public.history'))[0]; console.log('   ',await s()); const t=Date.now(); await sql('select private.night()'); console.log('   ',await s(),Date.now()-t,'ms'); is('the oldest went, the newest stayed',await s().then(x=>[x.mb,x.first>1,x.last]),['100',true,16000]);
+});

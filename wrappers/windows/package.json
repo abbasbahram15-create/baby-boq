@@ -1,0 +1,58 @@
+{
+  "name": "baby-boq",
+  "productName": "B.A.B.Y BOQ",
+  "version": "1.0.0",
+  "programNumber": 100,
+  "description": "B.A.B.Y BOQ",
+  "author": "Bawar Abbas — B.A.B.Y Engineering",
+  "copyright": "© 2026 Bawar Abbas — B.A.B.Y Engineering. All rights reserved.",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "bash test/run.sh"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.babyengineering.boq",
+    "productName": "B.A.B.Y BOQ",
+    "executableName": "BABY-BOQ",
+    "copyright": "© 2026 Bawar Abbas — B.A.B.Y Engineering. All rights reserved.",
+    "files": [
+      "main.js",
+      "preload.js",
+      "pages.js",
+      "files.js",
+      "words.js",
+      "app/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "electronLanguages": [
+      "en-US",
+      "ar",
+      "tr"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- only the file for the simulated phones: it may talk to a server on this computer without a certificate -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <application android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/net" tools:replace="android:usesCleartextTraffic" />
+</manifest>

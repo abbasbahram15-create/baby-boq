@@ -1,0 +1,21 @@
+diff --git a/boq/features31.js b/boq/features31.js
+index 0734ee4..daa1bd8 100644
+--- a/boq/features31.js
++++ b/boq/features31.js
+@@ -160,7 +160,7 @@ const keptSame=(a,b)=>String(a)===String(b)||String(a).trim()!==""&&String(b).tr
+ const keptMore=()=>({scView,certSel,smRoom,wt:wk&&wk.tab}), keptBack=s=>{ scView=s.scView; certSel=s.certSel; smRoom=s.smRoom; if(view==="worker"&&wk) wk.tab=s.wt; else view=s.view; };
+ //@}
+ //@{boq
+-const keptMore=()=>({}), keptBack=()=>{};
++const keptMore=()=>({rateView}), keptBack=s=>{ rateView=s.rateView||"prices"; };
+ //@}
+ const keptSpot=()=>Object.assign({view,sel:Object.assign({},sel),boqScope,tab},keptMore());
+ function keptGo(s){ boqScope=s.boqScope; const L={room:rooms,unit:units,floor:floors}[s.sel.type]; sel=L&&!L.some(x=>x.id===s.sel.id)?{type:"project",id:null}:s.sel; keptBack(s); tab=s.tab; render(); }
+@@ -176,6 +176,7 @@ async function keptRun(){ const at=openPlace(), place=keptAt(), L=at&&!convHalf(
+   const o=L.find(o=>/*w:HOST||:w*/o.left||Math.abs(Date.now()-o.t)>60000); if(!o) return keptLook(5000); if(busy||boxTyping()||document.querySelector(".modal-ov")) return keptLook(500);
+   keptOn=true; try{ keptGo(o.spot); let el=null; for(let i=0;i<50&&!el;i++){ el=boxesOf(o.key,document.getElementById("main"))[o.n]; if(!el||el.disabled){ el=null; await new Promise(r=>setTimeout(r,200)); } if(keptAt()!==place) return; }
+     while(busy) await new Promise(r=>setTimeout(r,200)); el=boxesOf(o.key,document.getElementById("main"))[o.n]; const said=x=>"<b class='notr' dir='auto'>"+h(x===true?"✓":x===false?"—":String(x))+"</b>", done=()=>keptDone(o), fn=el&&!el.disabled&&o.place===place&&CHG[el.dataset.chg];   // typed in currencies the project no longer has: he is told, nothing is stored
++    if(el&&o.place===place&&keptSame(keptVal(el),o.v)){ done(); return; }
+     if(!fn){ await infoBox(T("Not saved"),"<p>"+h(T("Something you typed just before the page was closed could not be put back. Please enter it again:"))+"</p><p>"+said(o.v)+"</p>"); done(); return; }
+     const now=keptVal(el); if(keptSame(now,o.v)){ done(); return; }
+     if(!keptSame(now,o.was)&&await openModal({title:T("This was changed later. Replace it?"),message:"<p>"+h(T("Your entry"))+": "+said(o.v)+"</p><p>"+h(T("Saved now"))+": "+said(now)+"</p>",ok:T("Replace it"),cancel:T("Keep what is saved")})===null){ done(); return; }

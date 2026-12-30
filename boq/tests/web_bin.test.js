@@ -1,0 +1,11 @@
+// "Deleted in the last 30 days", the part without a screen: what a line says, and what of it is shown (web_bin.js)
+const {test}=require('node:test'), A=require('node:assert'), {binLine,binShow}=require('../web_bin.js');
+const L=(step,label,project,at)=>binLine({step,label,project:project===undefined?'P1':project,at:at||'2027-01-05T08:00:00.123456+00:00'});
+const show=(rows,there,o={})=>binShow(rows,{there:new Set(there),waits:new Set(o.waits||[]),seen:o.seen||new Set(),gone:new Set(o.gone||[])});
+test('what a line says',()=>{ let x=L('n1/rooms/R1/units/U1/floors/F1','room|Salon|First Floor · Apartment A'); A.deepEqual([x.kind,x.name,x.place,x.own,x.need],['room','Salon','First Floor · Apartment A','rooms/R1',['units/U1','floors/F1']]);
+  x=L('project:P1:77','Villa | Erbil'); A.deepEqual([x.kind,x.name,x.place,x.own],['project','Villa | Erbil','','']); x=L('own','before the copy was brought back',null); A.deepEqual([x.kind,x.name,x.project],['other','before the copy was brought back','']); A.equal(L('n','').kind,'other'); });
+test('what stands there again is not deleted',()=>{ A.equal(show([L('n1/rooms/R1/floors/F1','room|A|')],['P1/rooms/R1','P1/floors/F1']).length,0); A.equal(show([L('n1/rooms/R1/floors/F1','room|A|')],['P2/rooms/R1','P1/floors/F1']).length,1); });
+test('deleted twice: one line, the newest, also over two pages',()=>{ const seen=new Set(), a=show([L('n2/rooms/R1/floors/F1','room|New|')],['P1/floors/F1'],{seen}), b=show([L('n1/rooms/R1/floors/F1','room|Old|')],['P1/floors/F1'],{seen}); A.deepEqual([a.map(x=>x.name),b],[['New'],[]]); });
+test('what waits on this device is counted, not shown',()=>A.equal(show([L('n1/rooms/R1','room|A|')],[],{waits:['n1/rooms/R1']}).length,0));
+test('what has to come back first: the project, then the floor, then the apartment',()=>{ const r=()=>[L('n1/rooms/R1/units/U1/floors/F1','room|A|')]; A.equal(show(r(),[],{gone:['P1']})[0].first,'project'); A.equal(show(r(),[])[0].first,'floors'); A.equal(show(r(),['P1/floors/F1'])[0].first,'units'); A.equal(show(r(),['P1/floors/F1','P1/units/U1'])[0].first,'');
+  A.equal(show([L('project:P1:7','House')],[],{gone:['P1']})[0].first,''); A.equal(show([L('own','before the copy was brought back',null)],[],{gone:[]})[0].first,''); });

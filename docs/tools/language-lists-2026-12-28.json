@@ -1,0 +1,1567 @@
+[
+ {
+  "lang": "ckb",
+  "proposed": 28,
+  "final": {
+   "read": 483,
+   "changes": [
+    {
+     "n": 34,
+     "old": "ئێستا کەسێکی تر لەسەر ئەم ئامێرە لە ژوورەوەیە. ئەپەکە دابخە و دووبارە بیکەرەوە.",
+     "new": "ئێستا کەسێکی تر لەسەر ئەم ئامێرە چووەتە ژوورەوە. ئەپەکە دابخە و دووبارە بیکەرەوە.",
+     "why": "other word: released row 3525 says چووەتە ژوورەوە"
+    },
+    {
+     "n": 54,
+     "old": "ئینتەرنێت نییە، یان سیگناڵەکە لاوازە. لە کارەکەت بەردەوام بە: گۆڕانکارییەکانت لەسەر ئەم ئامێرە پارێزراون و کاتێک پەیوەندی گەڕایەوە خۆیان دەنێردرێن.",
+     "new": "ئینتەرنێت نییە، یان هێڵەکە لاوازە. لە کارەکەت بەردەوام بە: گۆڕانکارییەکانت لەسەر ئەم ئامێرە پارێزراون و کاتێک پەیوەندی گەڕایەوە خۆیان دەنێردرێن.",
+     "why": "other word: signal is هێڵ in the app"
+    },
+    {
+     "n": 83,
+     "old": "پەیامەکە بپشکنە، پاشان بینێرە. واتساپ دەکرێتەوە و لەوێ گفتوگۆ یان گرووپەکە هەڵدەبژێریت.",
+     "new": "نامەکە بپشکنە، پاشان بینێرە. واتساپ دەکرێتەوە و لەوێ گفتوگۆ یان گرووپەکە هەڵدەبژێریت.",
+     "why": "other word: message is نامە, as in the released row"
+    },
+    {
+     "n": 108,
+     "old": "کاتێک سڕایەوە، ئەم پرۆژەیە بە {0} دەژمێردرا. ئێستا پرۆژەکە بە {1} دەژمێردرێت، بۆیە بڕەکانی هەڵە دەبن. دراوەکانی پرۆژەکە بگۆڕەوە بۆ {0}، پاشان بیگەڕێنەوە.",
+     "new": "کاتێک سڕایەوە، ئەم پرۆژەیە بە {0} دەژمێردرا. ئێستا پرۆژەکە بە {1} دەژمێردرێت، بۆیە بڕە پارەکانی هەڵە دەبن. دراوەکانی پرۆژەکە بگۆڕەوە بۆ {0}، پاشان بیگەڕێنەوە.",
+     "why": "meaning: amounts of money; بڕ alone reads as quantities"
+    },
+    {
+     "n": 129,
+     "old": "کۆپییەکانی کۆنتر لە 14 ڕۆژ دەسڕدرێنەوە. نوێترین کۆپی هەر پرۆژەیەک هەمیشە دەمێنێتەوە.",
+     "new": "ئەو کۆپییانەی لە 14 ڕۆژ کۆنترن دەسڕدرێنەوە. نوێترین کۆپیی هەر پرۆژەیەک هەمیشە دەمێنێتەوە.",
+     "why": "grammar: word-for-word comparative, ezafe missing in کۆپیی"
+    },
+    {
+     "n": 132,
+     "old": "لە فایلەکانی مۆبایلەکەدا دەیاندۆزیتەوە: لیستە، داگرتنەکان (Downloads)، B.A.B.Y BOQ، Copies. ئەگەر ئەپەکەش بسڕدرێتەوە هەر لەوێ دەمێننەوە.",
+     "new": "لە فایلەکانی مۆبایلەکەدا دەیاندۆزیتەوە: لیست، داگرتنەکان (Downloads)، B.A.B.Y BOQ، Copies. ئەگەر ئەپەکەش بسڕدرێتەوە هەر لەوێ دەمێننەوە.",
+     "why": "other word: menu is لیست; لیستە reads 'it is a list'"
+    },
+    {
+     "n": 143,
+     "old": "کۆپییەکان کە نەتوانرا بسڕدرێنەوە: {0}. ئەو بەرنامەیە دابخە کە کردوونیەتەوە و دووبارە هەوڵ بدەرەوە، یان خۆت فۆڵدەرەکە بسڕەوە:",
+     "new": "ئەو کۆپییانەی نەتوانرا بسڕدرێنەوە: {0}. ئەو بەرنامەیە دابخە کە کردوونیەتەوە و دووبارە هەوڵ بدەرەوە، یان خۆت فۆڵدەرەکە بسڕەوە:",
+     "why": "grammar: relative clause was built wrongly"
+    },
+    {
+     "n": 150,
+     "old": "پەیوەندی نییە. ئەوەی ماوە خۆکارانە کۆپی دەکرێت کاتێک هێما دەگەڕێتەوە.",
+     "new": "پەیوەندی نییە. ئەوەی ماوە خۆکارانە کۆپی دەکرێت کاتێک هێڵ گەڕایەوە.",
+     "why": "meaning: هێما is a symbol; signal is هێڵ in the app"
+    },
+    {
+     "n": 151,
+     "old": "ناتوانرێت لە فۆڵدەری کۆپییەکاندا بنووسرێت. سەیر بکە ئایا داخراوە، پاشان دووبارە هەوڵ بدەرەوە.",
+     "new": "ناتوانرێت لە فۆڵدەری کۆپییەکاندا بنووسرێت. سەیر بکە ئایا قفڵ کراوە، پاشان دووبارە هەوڵ بدەرەوە.",
+     "why": "meaning: 'locked', not 'closed'"
+    },
+    {
+     "n": 157,
+     "old": "سڵاو، هەژماری B.A.B.Y BOQ م بلۆک کراوە. ناوی چوونەژوورەوەم {0} ـە.",
+     "new": "سڵاو، هەژمارەکەم لە B.A.B.Y BOQ بلۆک کراوە. ناوی چوونەژوورەوەم {0} ـە.",
+     "why": "grammar: ending م stood alone after the Latin name"
+    },
+    {
+     "n": 159,
+     "old": "سڵاو، هەژماری B.A.B.Y BOQ م پڕ بووە و پێویستم بە شوێنی زیاترە. ناوی چوونەژوورەوەم {0} ـە.",
+     "new": "سڵاو، هەژمارەکەم لە B.A.B.Y BOQ پڕ بووە و پێویستم بە شوێنی زیاترە. ناوی چوونەژوورەوەم {0} ـە.",
+     "why": "grammar: ending م stood alone after the Latin name"
+    },
+    {
+     "n": 162,
+     "old": "ڕێکەوت و کاتی ئەم ئامێرە ڕێک بخە، پاشان دووبارە هەوڵ بدەرەوە.",
+     "new": "بەروار و کاتی ئەم ئامێرە ڕێک بخە، پاشان دووبارە هەوڵ بدەرەوە.",
+     "why": "other word: date is بەروار everywhere in the app"
+    },
+    {
+     "n": 163,
+     "old": "ڕێکەوتی ئەم ئامێرە هەڵەیە.",
+     "new": "بەرواری ئەم ئامێرە هەڵەیە.",
+     "why": "other word: date is بەروار everywhere in the app"
+    },
+    {
+     "n": 172,
+     "old": "گۆڕانکاری نەنێردراو لەسەر ئەم ئامێرە چاوەڕێن. کاتێک ئەو کەسەی کردوونی دووبارە لێرە بچێتە ژوورەوە دەنێردرێن.",
+     "new": "گۆڕانکاریی نەنێردراو لەسەر ئەم ئامێرە چاوەڕێن. کاتێک ئەو کەسەی کردوونی دووبارە لێرە بچێتە ژوورەوە دەنێردرێن.",
+     "why": "grammar: ezafe missing; 173 has it"
+    },
+    {
+     "n": 173,
+     "old": "گۆڕانکاریی پاشەکەوت نەکراو لەسەر ئەم ئامێرە هەن. ئەو کەسەی کردوونی دوای ئەوەی دووبارە لێرە چووە ژوورەوە دەیانبینێت.",
+     "new": "گۆڕانکاریی پاشەکەوت نەکراو لەسەر ئەم ئامێرە پارێزراون. ئەو کەسەی کردوونی دوای ئەوەی دووبارە لێرە چووە ژوورەوە دەیانبینێت.",
+     "why": "meaning: 'are kept', not only 'exist'"
+    },
+    {
+     "n": 212,
+     "old": "ناتوانرێت بە ڕاژەکار بگەین. کارەکەت پارێزراوە.",
+     "new": "پەیوەندی بە ڕاژەکارەوە ناکرێت. کارەکەت پارێزراوە.",
+     "why": "grammar: passive mixed with a 'we' verb"
+    },
+    {
+     "n": 216,
+     "old": "سڵاو، وشەی نهێنیی B.A.B.Y BOQ م لەبیر کردووە. ناوی چوونەژوورەوەم {0} ـە.",
+     "new": "سڵاو، وشەی نهێنییەکەم بۆ B.A.B.Y BOQ لەبیر کردووە. ناوی چوونەژوورەوەم {0} ـە.",
+     "why": "grammar: ending م stood alone after the Latin name"
+    },
+    {
+     "n": 237,
+     "old": "ئەم شەش ژمارەیە دروست نین. چاوەڕێ بکە تا ژمارەی نوێ دەردەکەون و ئەوان بنووسە. دەبێت کاتژمێری تەلەفۆنەکەت ڕێک بێت.",
+     "new": "ئەم شەش ژمارەیە دروست نین. چاوەڕێ بکە تا ژمارەی نوێ دەردەکەون و ئەوان بنووسە. دەبێت کاتژمێری مۆبایلەکەت ڕێک بێت.",
+     "why": "other word: the phone as a device is مۆبایل in the app"
+    },
+    {
+     "n": 239,
+     "old": "ئەپی دڵنیاکردنەوە لە تەلەفۆنەکەتدا بکەرەوە و شەش ژمارەکەی B.A.B.Y BOQ بنووسە. ئەمە بۆ هەر چوونەژوورەوەیەک یەک جار دەپرسرێت.",
+     "new": "ئەپی دڵنیاکردنەوە لە مۆبایلەکەتدا بکەرەوە و شەش ژمارەکەی B.A.B.Y BOQ بنووسە. ئەمە بۆ هەر چوونەژوورەوەیەک یەک جار دەپرسرێت.",
+     "why": "other word: the phone as a device is مۆبایل in the app"
+    },
+    {
+     "n": 242,
+     "old": "ئەپێکی دڵنیاکردنەوە لە تەلەفۆنەکەتدا دابمەزرێنە، بۆ نموونە Google Authenticator.",
+     "new": "ئەپێکی دڵنیاکردنەوە لە مۆبایلەکەتدا دابمەزرێنە، بۆ نموونە Google Authenticator.",
+     "why": "other word: the phone as a device is مۆبایل in the app"
+    },
+    {
+     "n": 243,
+     "old": "لەسەر خودی تەلەفۆنەکەیت؟ کەواتە ئەم کلیلە لەبەر بگرەوە و بە دەست لەوێ بینووسە.",
+     "new": "لەسەر خودی مۆبایلەکەیت؟ کەواتە ئەم کلیلە لەبەر بگرەوە و بە دەست لەوێ بینووسە.",
+     "why": "other word: the phone as a device is مۆبایل in the app"
+    },
+    {
+     "n": 246,
+     "old": "ئەم تەلەفۆنە بپارێزە. بەبێ ژمارەکانی کەس ناتوانێت ئەم پەڕەیە بکاتەوە، تەنانەت خۆشت.",
+     "new": "ئەم مۆبایلە بپارێزە. بەبێ ژمارەکانی کەس ناتوانێت ئەم پەڕەیە بکاتەوە، تەنانەت خۆشت.",
+     "why": "other word: the phone as a device is مۆبایل in the app"
+    },
+    {
+     "n": 247,
+     "old": "ئەم پەڕەیە بڕیار لەسەر هەژماری هەمووان دەدات. بۆیە قوفڵێکی دووەمی هەیە: شەش ژمارە لە تەلەفۆنەکەتەوە کە هەموو نیو خولەکێک نوێ دەبنەوە.",
+     "new": "ئەم پەڕەیە بڕیار لەسەر هەژماری هەمووان دەدات. بۆیە قفڵێکی دووەمی هەیە: شەش ژمارە لە مۆبایلەکەتەوە کە هەموو نیو خولەکێک نوێ دەبنەوە.",
+     "why": "other word: lock is قفڵ, phone as a device is مۆبایل"
+    },
+    {
+     "n": 248,
+     "old": "قوفڵ بۆ پەڕەکەت",
+     "new": "قفڵ بۆ پەڕەکەت",
+     "why": "other word: the lock is written قفڵ elsewhere"
+    },
+    {
+     "n": 250,
+     "old": "دڵنیا نین لەوەی ئەمە کراوە. «نوێکردنەوە» دابگرە.",
+     "new": "دڵنیا نین لەوەی ئەمە جێبەجێ کراوە. «نوێکردنەوە» دابگرە.",
+     "why": "meaning: کراوە alone also reads 'is open'"
+    },
+    {
+     "n": 251,
+     "old": "هیچ وەڵامێک نەهات. لیستەکە دووبارە خوێندرایەوە. سەیر بکە ئایا ئەمە کراوە.",
+     "new": "هیچ وەڵامێک نەهات. لیستەکە دووبارە خوێندرایەوە. سەیر بکە ئایا ئەمە جێبەجێ کراوە.",
+     "why": "meaning: کراوە alone also reads 'is open'"
+    },
+    {
+     "n": 253,
+     "old": "ئەمە کرا، بەڵام لیستەکە دووبارە نەخوێندرایەوە. «نوێکردنەوە» دابگرە.",
+     "new": "ئەمە جێبەجێ کرا، بەڵام لیستەکە دووبارە نەخوێندرایەوە. «نوێکردنەوە» دابگرە.",
+     "why": "other word: same word for 'done' as in 250 and 251"
+    },
+    {
+     "n": 275,
+     "old": "لەبەرگرتنەوەی پەیامەکە",
+     "new": "لەبەرگرتنەوەی نامەکە",
+     "why": "other word: message is نامە in the app"
+    },
+    {
+     "n": 277,
+     "old": "ئەو فایلە دابمەزرێنە کە بۆت دەنێرم. بۆ کۆمپیوتەر ئەوەی Windows، بۆ تەلەفۆن ئەوەی Android.",
+     "new": "ئەو فایلە دابمەزرێنە کە بۆت دەنێرم. بۆ کۆمپیوتەر ئەوەی Windows، بۆ مۆبایل ئەوەی Android.",
+     "why": "other word: the phone as a device is مۆبایل in the app"
+    },
+    {
+     "n": 295,
+     "old": "تەنها بۆ تۆ دانراوە. ئامێرەکانت خۆیان دایدەبەزێنن و لە داهاتوودا کە ئەپەکە دەستی پێکردەوە پیشانی دەدەن.",
+     "new": "تەنها بۆ تۆ دانراوە. ئامێرەکانت خۆیان دایدەبەزێنن و جاری داهاتوو کە ئەپەکە دەکرێتەوە پیشانی دەدەن.",
+     "why": "meaning: next restart, not 'in the future'"
+    },
+    {
+     "n": 311,
+     "old": "ڕۆژی جارێک ئەم پرۆگرامە کۆپییەک لە هەموو هەژمارەکان لە فۆڵدەرێکی ئەم کۆمپیوتەرەدا دەنووسێت. کۆپییەکە قفڵ کراوە: تەنها فایلی کلیلەکەت دەیکاتەوە.",
+     "new": "ڕۆژی جارێک ئەم بەرنامەیە کۆپییەک لە هەموو هەژمارەکان لە فۆڵدەرێکی ئەم کۆمپیوتەرەدا دەنووسێت. کۆپییەکە قفڵ کراوە: تەنها فایلی کلیلەکەت دەیکاتەوە.",
+     "why": "other word: program is بەرنامە"
+    },
+    {
+     "n": 313,
+     "old": "کۆپییەکان لە پرۆگرامەکەی سەر کۆمپیوتەری Windowsـت دروست دەبن، ڕۆژی جارێک، دوای ئەوەی شەش ژمارەکەت لەوێ نووسی.",
+     "new": "بەرنامەکەی سەر کۆمپیوتەرەکەت (Windows) کۆپییەکان دروست دەکات، ڕۆژی جارێک، دوای ئەوەی شەش ژمارەکەت لەوێ نووسی.",
+     "why": "other word: program is بەرنامە; also clumsy Windowsـت"
+    },
+    {
+     "n": 330,
+     "old": "بنکەی زانیاری",
+     "new": "بنکەی داتا",
+     "why": "other word: database is بنکەی داتا in 399, 406 and terms"
+    },
+    {
+     "n": 332,
+     "old": "قەبارەی بنکەی زانیاری: {0} مێگابایت لە {1} مێگابایت",
+     "new": "قەبارەی بنکەی داتا: {0} مێگابایت لە {1} مێگابایت",
+     "why": "other word: database is بنکەی داتا in 399, 406 and terms"
+    },
+    {
+     "n": 346,
+     "old": "وشە نهێنییە کۆنەکەی {0} چیتر کار ناکات و هەموو چوونەژوورەوەکانی ئەم کەسە کۆتایییان دێت. ئەو کارەی هێشتا نەنێردراوە لەسەر ئامێرەکە دەمێنێتەوە.",
+     "new": "وشە نهێنییە کۆنەکەی {0} چیتر کار ناکات و هەموو چوونەژوورەوەکانی ئەم کەسە کۆتاییان دێت. ئەو کارەی هێشتا نەنێردراوە لەسەر ئامێرەکە دەمێنێتەوە.",
+     "why": "grammar: spelling, one ی too many"
+    },
+    {
+     "n": 364,
+     "old": "دواتر کەس هیچ نامەیەک نابینێت.",
+     "new": "ئەوکات کەس هیچ نامەیەک نابینێت.",
+     "why": "meaning: 'then', not 'later'; same as 356"
+    },
+    {
+     "n": 377,
+     "old": "هەمووان لە داهاتوودا کە ئەپەکە دەستی پێکردەوە وەشانی {0} وەردەگرن. پرۆژەکانیان وەک خۆیان دەمێننەوە.",
+     "new": "هەمووان جاری داهاتوو کە ئەپەکە دەکرێتەوە وەشانی {0} وەردەگرن. پرۆژەکانیان وەک خۆیان دەمێننەوە.",
+     "why": "meaning: next restart, not 'in the future'"
+    },
+    {
+     "n": 381,
+     "old": "هەمووان لە داهاتوودا کە ئەپەکە دەستی پێکردەوە دووبارە دوایین وەشانی باش {0} وەردەگرنەوە. پرۆژەکانیان وەک خۆیان دەمێننەوە.",
+     "new": "هەمووان جاری داهاتوو کە ئەپەکە دەکرێتەوە دووبارە دوایین وەشانی باش {0} وەردەگرنەوە. پرۆژەکانیان وەک خۆیان دەمێننەوە.",
+     "why": "meaning: next restart, not 'in the future'"
+    },
+    {
+     "n": 383,
+     "old": "لە داهاتوودا کە ئەپەکە دەستی پێکردەوە دووبارە دوایین وەشانی باش {0} وەردەگریتەوە. کەسی تر هەستی پێ ناکات.",
+     "new": "جاری داهاتوو کە ئەپەکە دەکرێتەوە دووبارە دوایین وەشانی باش {0} وەردەگریتەوە. کەسی تر هەستی پێ ناکات.",
+     "why": "meaning: next restart, not 'in the future'"
+    },
+    {
+     "n": 402,
+     "old": "پرۆگرامەکەی سەر ئەم ئامێرە بۆ وەشانی {0} زۆر کۆنە.",
+     "new": "بەرنامەکەی سەر ئەم ئامێرە بۆ وەشانی {0} زۆر کۆنە.",
+     "why": "other word: program is بەرنامە"
+    },
+    {
+     "n": 460,
+     "old": "دواتر {0} لە {2} مێگابایت {1} مێگابایتی پڕ دەبێت و ناتوانێت هیچی تر پاشەکەوت بکات تا شتێک نەسڕدرێتەوە.",
+     "new": "ئەوکات {0} لە {2} مێگابایت {1} مێگابایتی پڕ دەبێت و ناتوانێت هیچی تر پاشەکەوت بکات تا شتێک نەسڕدرێتەوە.",
+     "why": "meaning: 'then', not 'later'"
+    },
+    {
+     "n": 462,
+     "old": "{0} نرخ و قاڵب و سەرپەڕەی کۆمپانیای {1} وەردەگرێت. ئەوەی ئێستا هەیەتی دەچێتە “سڕاوەکان” و 30 ڕۆژ لەوێ دەمێنێتەوە.",
+     "new": "{0} نرخ و قاڵب و سەرپەڕەی کۆپیی {1} وەردەگرێت. ئەوەی ئێستا هەیەتی دەچێتە «سڕاوەکان» و 30 ڕۆژ لەوێ دەمێنێتەوە.",
+     "why": "meaning: {1} is the date of the copy, not a company"
+    },
+    {
+     "n": 464,
+     "old": "{0} دووبارە دەتوانێت بچێتە ژوورەوە. وشەی نهێنییەکی نوێی بۆ وەردەگریت کە بۆی دەنێریت.",
+     "new": "{0} دووبارە دەتوانێت بچێتە ژوورەوە. وشەیەکی نهێنیی نوێی بۆ وەردەگریت کە بۆی دەنێریت.",
+     "why": "grammar: indefinite ending on the wrong word"
+    }
+   ],
+   "terms": [
+    {
+     "old": "لە کۆپی قفڵکراودا لەسەر کۆمپیوتەری خاوەنەکە.",
+     "new": "لە کۆپیی قفڵکراودا لەسەر کۆمپیوتەری خاوەنەکە.",
+     "why": "grammar: ezafe missing; the app writes کۆپیی"
+    },
+    {
+     "old": "ئێمە بەرپرس نین لە زیانی ژمارەی هەڵە.",
+     "new": "ئێمە بەرپرس نین لەو زیانانەی بەهۆی ژمارەی هەڵەوە دروست دەبن.",
+     "why": "meaning: losses caused by wrong numbers; the old text reads 'damage of the wrong number'"
+    },
+    {
+     "old": "دوایین کۆپی قفڵکراو کە کارەکەتی تێدایە",
+     "new": "دوایین کۆپیی قفڵکراو کە کارەکەتی تێدایە",
+     "why": "grammar: ezafe missing; the app writes کۆپیی"
+    },
+    {
+     "old": "یاسای عێراق کار دەکات و دادگاکانی عێراق بڕیار دەدەن.",
+     "new": "یاسای عێراق جێبەجێ دەکرێت و دادگاکانی عێراق بڕیار دەدەن.",
+     "why": "unnatural: a law 'applies' is جێبەجێ دەکرێت, not 'works'"
+    }
+   ],
+   "programs": [
+    {
+     "file": "words.js",
+     "old": "چوونەدەرەوە",
+     "new": "ڕۆیشتن",
+     "why": "other word: چوونەدەرەوە is the app's «Sign out»; here only the window closes, and the question says دەڕۆیت"
+    },
+    {
+     "file": "words.js",
+     "old": "چاوەڕوانی",
+     "new": "چاوەڕێ بکە",
+     "why": "unnatural: 'expectation' on a button; same wording as «Please wait…» (164)"
+    },
+    {
+     "file": "words.js",
+     "old": "دووبارە دەست پێ بکەوە",
+     "new": "دەستپێکردنەوە",
+     "why": "grammar: wrong imperative; now the same word as the app's button «Restart» (59)"
+    },
+    {
+     "file": "words.js",
+     "old": "فایلەکە پاشەکەوت نەکرا. فۆڵدەرەکە و بۆشایی بەتاڵ بپشکنە.",
+     "new": "فایلەکە پاشەکەوت نەکرا. فۆڵدەرەکە و شوێنی بەتاڵ بپشکنە.",
+     "why": "other word: free space is شوێن; بۆشایی is a gap between walls in the app"
+    },
+    {
+     "file": "words.js",
+     "old": "هەموو هەڵبژێرە",
+     "new": "هەڵبژاردنی هەموو",
+     "why": "grammar: object ending missing; now a noun like the entries beside it"
+    },
+    {
+     "file": "notice.html",
+     "old": "ئەم وەشانەی B.A.B.Y BOQ کۆنە. وەشانە نوێیەکە دابگرە و دایبمەزرێنە بۆ بەردەوامبوون.",
+     "new": "ئەم وەشانەی B.A.B.Y BOQ زۆر کۆنە. وەشانە نوێیەکە دابگرە و دایبمەزرێنە بۆ بەردەوامبوون.",
+     "why": "meaning: 'too old'; same as 32"
+    },
+    {
+     "file": "Say.java",
+     "old": "پاشگەزبوونەوە",
+     "new": "هەڵوەشاندنەوە",
+     "why": "other word: Cancel is هەڵوەشاندنەوە in the app"
+    },
+    {
+     "file": "Say.java",
+     "old": "لەناو بەرنامەکە پاشەکەوت کرا. بۆ ناردنی، هاوبەشکردن دابگرە.",
+     "new": "لەناو بەرنامەکەدا پاشەکەوت کرا. بۆ ناردنی «هاوبەشکردن» دابگرە.",
+     "why": "grammar: لەناو … دا; button name in quotation marks as in the app"
+    },
+    {
+     "file": "Say.java",
+     "old": "B.A.B.Y BOQ فایلەکانت و کۆپی ڕۆژانەی پرۆژەکانت لە Downloads پاشەکەوت دەکات. ئێستا مۆبایلەکە لێت دەپرسێت. تکایە ڕێگە بدە.",
+     "new": "B.A.B.Y BOQ فایلەکانت و کۆپیی ڕۆژانەی پرۆژەکانت لە Downloads پاشەکەوت دەکات. ئێستا مۆبایلەکە لێت دەپرسێت. تکایە «Allow / السماح» دابگرە.",
+     "why": "meaning: names the button to press, in English and Arabic as text.json does"
+    },
+    {
+     "file": "Say.java",
+     "old": "B.A.B.Y BOQ پێویستی بە وەشانێکی نوێتری \"Android System WebView\" یان Chrome هەیە. دوگمەکە دابگرە، پاشان نوێکردنەوە. کارەکانت لەم مۆبایلەدا دەمێننەوە.",
+     "new": "B.A.B.Y BOQ پێویستی بە وەشانێکی نوێتری \"Android System WebView\" یان Chrome هەیە. دوگمەکە دابگرە، پاشان «Update / تحديث». کارەکانت لەم مۆبایلەدا دەمێننەوە.",
+     "why": "meaning: Update is a button of the Play Store, which has no Sorani"
+    },
+    {
+     "file": "text.json",
+     "old": "هەرگیز ئەپەکە مەسڕەوە. لە تەلەفۆندا، سڕینەوەی ئەپەکە ئەو کارەش دەسڕێتەوە کە هێشتا نەنێردراوە.",
+     "new": "هەرگیز ئەپەکە مەسڕەوە. لە مۆبایلدا، سڕینەوەی ئەپەکە ئەو کارەش دەسڕێتەوە کە هێشتا نەنێردراوە.",
+     "why": "other word: the phone as a device is مۆبایل in the app and in Say.java"
+    },
+    {
+     "file": "text.json",
+     "old": "لە تەلەفۆن (Android)",
+     "new": "لە مۆبایل (Android)",
+     "why": "other word: the phone as a device is مۆبایل"
+    },
+    {
+     "file": "text.json",
+     "old": "تەلەفۆنەکە دەپرسێت ئایا واتساپ بۆی هەیە ئەپ دابمەزرێنێت. «Settings / الإعدادات» دابگرە، «Allow from this source / السماح من هذا المصدر» چالاک بکە و بگەڕێرەوە.",
+     "new": "مۆبایلەکە دەپرسێت ئایا واتساپ بۆی هەیە ئەپ دابمەزرێنێت. «Settings / الإعدادات» دابگرە، «Allow from this source / السماح من هذا المصدر» چالاک بکە و بگەڕێرەوە.",
+     "why": "other word: the phone as a device is مۆبایل"
+    },
+    {
+     "file": "text.json",
+     "old": "«Install / تثبيت» دابگرە. ئەگەر تەلەفۆنەکە لەبارەی ئەپێکی نەناسراوەوە ئاگاداری کردیتەوە، «More details / مزيد من التفاصيل» و پاشان «Install anyway / التثبيت على أي حال» دابگرە.",
+     "new": "«Install / تثبيت» دابگرە. ئەگەر مۆبایلەکە لەبارەی ئەپێکی نەناسراوەوە ئاگاداری کردیتەوە، «More details / مزيد من التفاصيل» و پاشان «Install anyway / التثبيت على أي حال» دابگرە.",
+     "why": "other word: the phone as a device is مۆبایل"
+    },
+    {
+     "file": "text.json",
+     "old": "ڕۆژی جارێک ئەپەکە کۆپییەک لە پرۆژەکانت دەخاتە فۆڵدەری B.A.B.Y BOQ: لە کۆمپیوتەر لە بەڵگەنامەکان (Documents)، لە تەلەفۆن لە داگرتنەکان (Downloads).",
+     "new": "ڕۆژی جارێک ئەپەکە کۆپییەک لە پرۆژەکانت دەخاتە فۆڵدەری B.A.B.Y BOQ: لە کۆمپیوتەر لە بەڵگەنامەکان (Documents)، لە مۆبایل لە داگرتنەکان (Downloads).",
+     "why": "other word: the phone as a device is مۆبایل"
+    },
+    {
+     "file": "text.json",
+     "old": "تکایە دوو فایلەکە مەدە بە کەسی تر. هەرکەسێک بیەوێت ئەپەکە تاقی بکاتەوە بۆمان بنووسێت.",
+     "new": "تکایە دوو فایلەکە مەدە بە کەسی تر. هەرکەسێک بیەوێت ئەپەکە تاقی بکاتەوە با بۆمان بنووسێت.",
+     "why": "grammar: a request to a third person needs با"
+    }
+   ],
+   "left_out": [
+    "193: «هەوڵی زۆر.» is the wording of row 3879 in dict.txt for the same English, and it is understood; so it stays."
+   ],
+   "words": [
+    {
+     "en": "project",
+     "word": "پرۆژە"
+    },
+    {
+     "en": "running project",
+     "word": "پرۆژەی بەردەوام"
+    },
+    {
+     "en": "finished project",
+     "word": "پرۆژەی تەواوبوو"
+    },
+    {
+     "en": "open again (reopen)",
+     "word": "دووبارە کردنەوە"
+    },
+    {
+     "en": "floor (storey)",
+     "word": "نهۆم"
+    },
+    {
+     "en": "floor (surface of a room)",
+     "word": "زەوی"
+    },
+    {
+     "en": "apartment",
+     "word": "شوقە"
+    },
+    {
+     "en": "room",
+     "word": "ژوور"
+    },
+    {
+     "en": "item",
+     "word": "بڕگە"
+    },
+    {
+     "en": "price",
+     "word": "نرخ"
+    },
+    {
+     "en": "quantity",
+     "word": "بڕ"
+    },
+    {
+     "en": "amount of money",
+     "word": "بڕە پارە"
+    },
+    {
+     "en": "bill of quantities",
+     "word": "خشتەی بڕەکان"
+    },
+    {
+     "en": "tender",
+     "word": "تەندەر"
+    },
+    {
+     "en": "paper (given away)",
+     "word": "کاغەز"
+    },
+    {
+     "en": "letterhead",
+     "word": "سەرپەڕە"
+    },
+    {
+     "en": "template",
+     "word": "قاڵب"
+    },
+    {
+     "en": "save",
+     "word": "پاشەکەوتکردن"
+    },
+    {
+     "en": "not saved",
+     "word": "پاشەکەوت نەکرا"
+    },
+    {
+     "en": "kept on this device",
+     "word": "لەسەر ئەم ئامێرە پارێزراوە"
+    },
+    {
+     "en": "waiting to be sent",
+     "word": "چاوەڕێی ناردن"
+    },
+    {
+     "en": "not sent",
+     "word": "نەنێردراوە"
+    },
+    {
+     "en": "change",
+     "word": "گۆڕانکاری"
+    },
+    {
+     "en": "delete",
+     "word": "سڕینەوە"
+    },
+    {
+     "en": "Deleted (list)",
+     "word": "سڕاوەکان"
+    },
+    {
+     "en": "bring back",
+     "word": "گەڕاندنەوە"
+    },
+    {
+     "en": "copy (the daily file)",
+     "word": "کۆپی"
+    },
+    {
+     "en": "copy (button, text)",
+     "word": "لەبەرگرتنەوە"
+    },
+    {
+     "en": "locked copy",
+     "word": "کۆپیی قفڵکراو"
+    },
+    {
+     "en": "lock",
+     "word": "قفڵ"
+    },
+    {
+     "en": "copy key, key file",
+     "word": "فایلی کلیل"
+    },
+    {
+     "en": "backup file",
+     "word": "فایلی پاشەکەوت"
+    },
+    {
+     "en": "account",
+     "word": "هەژمار"
+    },
+    {
+     "en": "sign in",
+     "word": "چوونەژوورەوە"
+    },
+    {
+     "en": "sign out",
+     "word": "چوونەدەرەوە"
+    },
+    {
+     "en": "sign-in name",
+     "word": "ناوی چوونەژوورەوە"
+    },
+    {
+     "en": "password",
+     "word": "وشەی نهێنی"
+    },
+    {
+     "en": "invitation word",
+     "word": "وشەی بانگهێشت"
+    },
+    {
+     "en": "authenticator",
+     "word": "ئەپی دڵنیاکردنەوە"
+    },
+    {
+     "en": "six digits",
+     "word": "شەش ژمارە"
+    },
+    {
+     "en": "device",
+     "word": "ئامێر"
+    },
+    {
+     "en": "phone (device)",
+     "word": "مۆبایل"
+    },
+    {
+     "en": "phone number",
+     "word": "ژمارەی تەلەفۆن"
+    },
+    {
+     "en": "internet",
+     "word": "ئینتەرنێت"
+    },
+    {
+     "en": "connection",
+     "word": "پەیوەندی"
+    },
+    {
+     "en": "signal",
+     "word": "هێڵ"
+    },
+    {
+     "en": "server",
+     "word": "ڕاژەکار"
+    },
+    {
+     "en": "resting",
+     "word": "لە پشوودایە"
+    },
+    {
+     "en": "database",
+     "word": "بنکەی داتا"
+    },
+    {
+     "en": "maintenance",
+     "word": "چاککردنەوە"
+    },
+    {
+     "en": "version",
+     "word": "وەشان"
+    },
+    {
+     "en": "restart",
+     "word": "دەستپێکردنەوە"
+    },
+    {
+     "en": "refresh",
+     "word": "نوێکردنەوە"
+    },
+    {
+     "en": "app",
+     "word": "ئەپ"
+    },
+    {
+     "en": "program (installed file)",
+     "word": "بەرنامە"
+    },
+    {
+     "en": "folder (of the PC or phone)",
+     "word": "فۆڵدەر"
+    },
+    {
+     "en": "message",
+     "word": "نامە"
+    },
+    {
+     "en": "date",
+     "word": "بەروار"
+    },
+    {
+     "en": "menu",
+     "word": "لیست"
+    },
+    {
+     "en": "owner",
+     "word": "خاوەن"
+    }
+   ],
+   "doubts": [
+    "Folder: the released app says بوخچە for its own document folders; all new texts say فۆڵدەر for folders of the PC or phone. They agree with each other and it is the everyday word, so I left them.",
+    "Download: the button in notice.html says داگرتن (the fixed word), while 295, 386, 389 and 441 say دابەزاندن for 'fetch'. Both are common and clear, and دابگرە also means 'press' in the app, so I left them.",
+    "text.json, Windows: the Arabic button names are not checked on a real machine. «Run anyway» may read «التشغيل على أي حال», and «More info» may read «معلومات إضافية» on some versions. Please check on an Arabic Windows. If a tester runs Windows with the Kurdish language pack, the button may look different again.",
+    "Say.java: «Allow / السماح» and «Update / تحديث» are from memory, on the assumption that Android and the Play Store have no Sorani. The question about Downloads comes only on Android 7 to 9. Please check on a real phone.",
+    "Say.java was not in the work copy wt/7c, so its old texts are checked only against the page ckb.md. In the Java file the quotation marks around Android System WebView are probably written with a backslash.",
+    "Terms, paragraph 2 says ژمارەی مۆبایل where the sign-up page says ژمارەی تەلەفۆن. The meaning is the same, so I left it."
+   ]
+  }
+ },
+ {
+  "lang": "ar",
+  "proposed": 28,
+  "final": {
+   "read": 483,
+   "changes": [
+    {
+     "n": 1,
+     "old": "ما كان قبل استعادة النسخة",
+     "new": "ما كان قبل استرجاع النسخة",
+     "why": "other word: the button for bringing back says استرجاع"
+    },
+    {
+     "n": 5,
+     "old": "الخادم في سكون",
+     "new": "الخادم في وضع السكون",
+     "why": "other word: all other sentences say في وضع السكون"
+    },
+    {
+     "n": 17,
+     "old": "لا يمكن فتح ملفات Excel أو إنشاؤها حالياً. أغلق التطبيق وافتحه من جديد ثم حاول مرة أخرى.",
+     "new": "لا يمكن فتح ملفات إكسل أو إنشاؤها حالياً. أغلق التطبيق وافتحه من جديد ثم حاول مرة أخرى.",
+     "why": "other word: the export buttons of the app say إكسل"
+    },
+    {
+     "n": 69,
+     "old": "مع التفاصيل التقنية",
+     "new": "مع التفاصيل الفنية",
+     "why": "other word: released app says التفاصيل الفنية"
+    },
+    {
+     "n": 74,
+     "old": "انتهى تسجيل دخولك. أغلق التطبيق وافتحه من جديد ثم سجّل الدخول.",
+     "new": "انتهت جلسة دخولك. أغلق التطبيق وافتحه من جديد ثم سجّل الدخول.",
+     "why": "other word: released row for the same sentence"
+    },
+    {
+     "n": 79,
+     "old": "{0} سجلاً",
+     "new": "السجلات: {0}",
+     "why": "grammar: سجلاً is wrong after 2, 5 and 100"
+    },
+    {
+     "n": 100,
+     "old": "هل تحذف {0} من التغييرات؟",
+     "new": "إزالة {0} من التغييرات؟",
+     "why": "other word: the button below says إزالة"
+    },
+    {
+     "n": 136,
+     "old": "يُضاف الناقص هنا فقط. ما لديك الآن يبقى كما هو.",
+     "new": "يُضاف فقط ما ينقص هنا. ما لديك الآن يبقى كما هو.",
+     "why": "meaning: reads as added only here, not only what is missing"
+    },
+    {
+     "n": 144,
+     "old": "لم تُحذف النسخ بعد: البرنامج لا يجيب. حاول مرة أخرى، أو احذف المجلد بنفسك.",
+     "new": "لم تُحذف النسخ بعد: البرنامج لا يستجيب. حاول مرة أخرى، أو احذف المجلد بنفسك.",
+     "why": "other word: elsewhere لا يستجيب; unnatural for a program"
+    },
+    {
+     "n": 183,
+     "old": "من دون كلمة يفتح المالك حسابك يدوياً.",
+     "new": "من دون كلمة الدعوة يفتح المالك حسابك يدوياً.",
+     "why": "meaning: reads as the owner opens it without saying anything"
+    },
+    {
+     "n": 194,
+     "old": "كل الأماكن لهذه الكلمة مأخوذة. راسلنا.",
+     "new": "امتلأت كل أماكن هذه الكلمة. راسلنا.",
+     "why": "unnatural: literal wording; sentence 282 says امتلأت"
+    },
+    {
+     "n": 196,
+     "old": "أُعطيت لك كلمة مرور. اختر الآن كلمة خاصة بك، ثم يفتح التطبيق.",
+     "new": "أُعطيت لك كلمة مرور. اختر الآن كلمة مرور خاصة بك، ثم يفتح التطبيق.",
+     "why": "meaning: كلمة alone means the invitation word here"
+    },
+    {
+     "n": 203,
+     "old": "خذ الإصدار الجديد ثم تابع من حيث توقفت. راسلنا إن لم يكن لديك.",
+     "new": "انتقل إلى الإصدار الجديد ثم تابع من حيث توقفت. راسلنا إن لم يكن لديك.",
+     "why": "unnatural: nobody takes a version; right for restart and for file"
+    },
+    {
+     "n": 283,
+     "old": "بقي {0} من {1} مكان.",
+     "new": "الأماكن المتبقية: {0} من {1}.",
+     "why": "grammar: مكان is wrong after 5 and 10"
+    },
+    {
+     "n": 292,
+     "old": "لم تكتمل إضافة الإصدار {0} بعد. لم يضع شيء: اضغط «متابعة».",
+     "new": "لم تكتمل إضافة الإصدار {0} بعد. لم يُفقد شيء: اضغط «متابعة».",
+     "why": "unnatural: reads as put nothing; released row says يُفقد"
+    },
+    {
+     "n": 308,
+     "old": "آخر نسخة: {0}، {1} حساباً، {2} سجلاً",
+     "new": "آخر نسخة: {0}، الحسابات: {1}، السجلات: {2}",
+     "why": "grammar: nouns are wrong after 2, 5 and 100"
+    },
+    {
+     "n": 313,
+     "old": "تُنشأ النسخ في البرنامج على حاسوبك بنظام Windows، مرة في اليوم، بعد أن تكتب الأرقام الستة هناك.",
+     "new": "البرنامج على حاسوبك بنظام Windows ينشئ النسخ مرة في اليوم، بعد أن تكتب الأرقام الستة هناك.",
+     "why": "meaning: made by the program, not inside it"
+    },
+    {
+     "n": 317,
+     "old": "{0} مرات",
+     "new": "عدد المرات: {0}",
+     "why": "grammar: مرات is wrong after 2, 11 and 100"
+    },
+    {
+     "n": 327,
+     "old": "لم يقبل الخادم هذا. اقرأ الصفحة من جديد وانظر.",
+     "new": "لم يقبل الخادم هذا. اضغط «تحديث» ثم راجع الصفحة.",
+     "why": "meaning: reads as read with the eyes; now says what to press"
+    },
+    {
+     "n": 331,
+     "old": "عند 500 ميغابايت لا يستطيع أحد حفظ أي شيء بعدها. لا تنتظر: اطلب المساعدة.",
+     "new": "ابتداءً من 500 ميغابايت لن يستطيع أحد حفظ أي شيء. لا تنتظر: اطلب المساعدة.",
+     "why": "unnatural: عند … بعدها is confused; the limit must be clear"
+    },
+    {
+     "n": 346,
+     "old": "لن تعمل كلمة المرور القديمة لـ {0} بعد ذلك، وتنتهي كل عمليات دخول هذا الشخص. العمل الذي لم يُرسل بعد يبقى على الجهاز.",
+     "new": "لن تعمل كلمة المرور القديمة لـ {0} بعد ذلك، وتنتهي كل جلسات دخول هذا الشخص. العمل الذي لم يُرسل بعد يبقى على الجهاز.",
+     "why": "other word: a sign-in that ends is جلسة دخول in released app"
+    },
+    {
+     "n": 394,
+     "old": "آخر نسخة قبل {0} يوم.",
+     "new": "عدد الأيام منذ آخر نسخة: {0}.",
+     "why": "grammar: يوم is wrong after 2, 5 and 11"
+    },
+    {
+     "n": 405,
+     "old": "الخادم في وضع السكون. لم يضع شيء. افتح صفحة Supabase واختر المشروع واضغط «Restore». بعد بضع دقائق يعمل كل شيء من جديد.",
+     "new": "الخادم في وضع السكون. لم يُفقد شيء. افتح صفحة Supabase واختر المشروع واضغط «Restore». بعد بضع دقائق يعمل كل شيء من جديد.",
+     "why": "unnatural: reads as put nothing; released row says يُفقد"
+    },
+    {
+     "n": 406,
+     "old": "قاعدة بيانات الخادم ممتلئة ولا تقبل المزيد. لم يضع شيء. افتح صفحة Supabase وانظر هناك، أو اطلب المساعدة.",
+     "new": "قاعدة بيانات الخادم ممتلئة ولا تقبل المزيد. لم يُفقد شيء. افتح صفحة Supabase وانظر هناك، أو اطلب المساعدة.",
+     "why": "unnatural: reads as put nothing; released row says يُفقد"
+    },
+    {
+     "n": 407,
+     "old": "الخادم لا يعمل بشكل صحيح حالياً. لم يضع شيء. حاول مرة أخرى بعد بضع دقائق.",
+     "new": "الخادم لا يعمل بشكل صحيح حالياً. لم يُفقد شيء. حاول مرة أخرى بعد بضع دقائق.",
+     "why": "unnatural: reads as put nothing; released row says يُفقد"
+    },
+    {
+     "n": 408,
+     "old": "وصل الخادم إلى حد خطته المجانية. لم يضع شيء. افتح صفحة Supabase وانظر ما الذي استُنفد هناك.",
+     "new": "وصل الخادم إلى حد خطته المجانية. لم يُفقد شيء. افتح صفحة Supabase وانظر ما الذي استُنفد هناك.",
+     "why": "unnatural: reads as put nothing; released row says يُفقد"
+    },
+    {
+     "n": 444,
+     "old": "لم تُرسل {0} تغييرات بعد. تبقى على هذا الجهاز وتُرسل بعد إعادة التشغيل.",
+     "new": "{0} من التغييرات لم تُرسل بعد. تبقى على هذا الجهاز وتُرسل بعد إعادة التشغيل.",
+     "why": "grammar: wrong after 2, 11, 100; sentence 230 has this form"
+    },
+    {
+     "n": 453,
+     "old": "{0} حساباً، {1} سجلاً",
+     "new": "الحسابات: {0}، السجلات: {1}",
+     "why": "grammar: nouns are wrong after 2, 5 and 100"
+    },
+    {
+     "n": 462,
+     "old": "يحصل {0} على الأسعار والقوالب وترويسة الشركة كما كانت في {1}. ما لديه الآن ينتقل إلى “المحذوفات” ويبقى هناك 30 يوماً.",
+     "new": "يحصل {0} على الأسعار والقوالب وترويسة الشركة كما كانت في {1}. ما لديه الآن ينتقل إلى «المحذوفات» ويبقى هناك 30 يوماً.",
+     "why": "other word: quotation marks « » as around all button names"
+    },
+    {
+     "n": 463,
+     "old": "تم الاسترجاع: {0} سجلاً.",
+     "new": "تم الاسترجاع. السجلات: {0}.",
+     "why": "grammar: سجلاً is wrong after 0, 2, 5 and 100"
+    },
+    {
+     "n": 472,
+     "old": "هذا ليس ملف المفتاح. اسمه “B.A.B.Y copy key.txt”.",
+     "new": "هذا ليس ملف المفتاح. اسمه «B.A.B.Y copy key.txt».",
+     "why": "unnatural: quotation marks « » as in the other rows"
+    }
+   ],
+   "terms": [
+    {
+     "old": "إذا تغيّر أي شيء، كالسعر أو انتهاء التجربة، تصلك رسالة قبل 14 يوماً على الأقل.",
+     "new": "إذا كان أي شيء سيتغيّر، كالسعر أو انتهاء التجربة، تصلك رسالة قبل ذلك بـ 14 يوماً على الأقل.",
+     "why": "meaning: it must say 14 days before the change; the old text can be read as 14 days ago"
+    },
+    {
+     "old": "كلما كان التطبيق مفتوحاً يمكنك إخراجها بنفسك كملف Excel وملف PDF ونسخة احتياطية.",
+     "new": "كلما كان التطبيق مفتوحاً يمكنك إخراجها بنفسك كملف إكسل وملف PDF وملف نسخة احتياطية.",
+     "why": "other word: the released app writes إكسل and ملف النسخة الاحتياطية"
+    },
+    {
+     "old": "على أجهزتك أنت: داخل التطبيق، وكملفات غير مقفلة في مجلد Documents (ويندوز) أو Downloads (أندرويد).",
+     "new": "على أجهزتك أنت: داخل التطبيق، وكملفات غير مقفلة في مجلد المستندات (Windows) أو التنزيلات (Android).",
+     "why": "other word: the app and the page for the testers say المستندات, التنزيلات, Windows, Android"
+    },
+    {
+     "old": "إذا طلبت منه استعادة مشروع من نسخة، فسيرى أسماء مشاريعك.",
+     "new": "إذا طلبت منه استرجاع مشروع من نسخة، فسيرى أسماء مشاريعك.",
+     "why": "other word: bringing back a project is استرجاع on the button and in all new sentences"
+    },
+    {
+     "old": "ستلاحظ ذلك لأنك ستخرج من التطبيق على جميع أجهزتك.",
+     "new": "ستلاحظ ذلك لأنه سيُسجَّل خروجك من جميع أجهزتك.",
+     "why": "meaning: reads as if the person leaves the app himself; signing out is تسجيل الخروج in the app"
+    }
+   ],
+   "programs": [
+    {
+     "file": "notice.html",
+     "old": "هذا الإصدار من B.A.B.Y BOQ قديم. نزّل الإصدار الجديد وثبّته للمتابعة.",
+     "new": "هذا الإصدار من B.A.B.Y BOQ قديم جداً. نزّل الإصدار الجديد وثبّته للمتابعة.",
+     "why": "meaning: too old, not only old; the app says قديم جداً everywhere"
+    },
+    {
+     "file": "words.js",
+     "old": "ابدأ من جديد",
+     "new": "إعادة التشغيل",
+     "why": "meaning: reads as begin the work from zero; the app's word for Restart is إعادة التشغيل"
+    },
+    {
+     "file": "Say.java",
+     "old": "توقّف عدة مرات خلال وقت قصير. عملك على هذا الهاتف يبقى كما هو. حاول مرة أخرى أو اكتب إلينا.",
+     "new": "توقّف عدة مرات خلال وقت قصير. عملك على هذا الهاتف يبقى كما هو. حاول مرة أخرى أو راسلنا.",
+     "why": "other word: write to us is راسلنا in the whole app"
+    },
+    {
+     "file": "Say.java",
+     "old": "يحفظ B.A.B.Y BOQ ملفاتك والنسخ اليومية لمشاريعك في التنزيلات. سيسألك الهاتف الآن. اضغط سماح من فضلك.",
+     "new": "يحفظ B.A.B.Y BOQ ملفاتك والنسخ اليومية لمشاريعك في التنزيلات. سيسألك الهاتف الآن. اضغط «سماح» من فضلك.",
+     "why": "unnatural: button name without « »; all other rows have them. سماح is Android's own word"
+    },
+    {
+     "file": "Say.java",
+     "old": "يحتاج B.A.B.Y BOQ إلى إصدار أحدث من \"Android System WebView\" أو Chrome. اضغط الزر ثم تحديث. عملك على هذا الهاتف يبقى كما هو.",
+     "new": "يحتاج B.A.B.Y BOQ إلى إصدار أحدث من \"Android System WebView\" أو Chrome. اضغط الزر ثم «تحديث». عملك على هذا الهاتف يبقى كما هو.",
+     "why": "unnatural: without « » nobody sees that تحديث is a button to press"
+    },
+    {
+     "file": "Say.java",
+     "old": "حُفظ داخل البرنامج. اضغط مشاركة لإرساله.",
+     "new": "حُفظ داخل البرنامج. اضغط «مشاركة» لإرساله.",
+     "why": "unnatural: button name without « », as in the two rows above"
+    },
+    {
+     "file": "text.json",
+     "old": "يسأل الهاتف هل يُسمح لواتساب بتثبيت التطبيقات. اضغط «الإعدادات»، وفعّل «السماح من هذا المصدر»، ثم ارجع.",
+     "new": "يسأل الهاتف هل يُسمح لواتساب بتثبيت التطبيقات. اضغط «الإعدادات»، وفعّل «السماح بتثبيت تطبيقات من هذا المصدر»، ثم ارجع.",
+     "why": "other word: Android's own Arabic text; I read it again in the source of Android 10 and 14"
+    }
+   ],
+   "left_out": [
+    "203: the proposed ثبّت was not taken: the program can also fetch the new version itself and then only needs a restart. انتقل إلى is right in both cases.",
+    "194: taken in a shorter form.",
+    "Terms, password: taken, with من جميع أجهزتك in place of على جميع أجهزتك."
+   ],
+   "words": [
+    {
+     "en": "project",
+     "word": "المشروع / المشاريع"
+    },
+    {
+     "en": "running project",
+     "word": "مشروع جارٍ / مشاريع جارية"
+    },
+    {
+     "en": "finished (project)",
+     "word": "منتهٍ"
+    },
+    {
+     "en": "open again (project)",
+     "word": "أعد فتحه; button: افتح مرة أخرى"
+    },
+    {
+     "en": "floor (storey)",
+     "word": "الطابق"
+    },
+    {
+     "en": "apartment",
+     "word": "الشقة"
+    },
+    {
+     "en": "room",
+     "word": "الغرفة"
+    },
+    {
+     "en": "item",
+     "word": "بند / البنود (new sentences); الفقرة in older rows"
+    },
+    {
+     "en": "price",
+     "word": "السعر / الأسعار"
+    },
+    {
+     "en": "rate library",
+     "word": "مكتبة الأسعار"
+    },
+    {
+     "en": "templates",
+     "word": "القوالب"
+    },
+    {
+     "en": "bill of quantities",
+     "word": "جدول الكميات"
+    },
+    {
+     "en": "tender",
+     "word": "المناقصة"
+    },
+    {
+     "en": "paper",
+     "word": "الورقة / الأوراق"
+    },
+    {
+     "en": "letterhead",
+     "word": "الترويسة"
+    },
+    {
+     "en": "save",
+     "word": "حفظ"
+    },
+    {
+     "en": "not saved",
+     "word": "لم يُحفظ"
+    },
+    {
+     "en": "kept on this device",
+     "word": "محفوظ على هذا الجهاز"
+    },
+    {
+     "en": "not sent yet / waiting to be sent",
+     "word": "لم يُرسل بعد / بانتظار الإرسال"
+    },
+    {
+     "en": "by itself",
+     "word": "تلقائياً"
+    },
+    {
+     "en": "nothing is lost",
+     "word": "لم يُفقد شيء"
+    },
+    {
+     "en": "delete",
+     "word": "حذف"
+    },
+    {
+     "en": "Deleted (list)",
+     "word": "المحذوفات; page: المحذوف في آخر 30 يوماً"
+    },
+    {
+     "en": "remove (account, number, message, change)",
+     "word": "إزالة"
+    },
+    {
+     "en": "bring back",
+     "word": "استرجاع"
+    },
+    {
+     "en": "restore (backup file, older rows)",
+     "word": "استعادة"
+    },
+    {
+     "en": "copy (of the data)",
+     "word": "النسخة / النسخ"
+    },
+    {
+     "en": "locked copy",
+     "word": "نسخة مقفلة"
+    },
+    {
+     "en": "key file (copy key)",
+     "word": "ملف المفتاح"
+    },
+    {
+     "en": "backup",
+     "word": "النسخة الاحتياطية"
+    },
+    {
+     "en": "record",
+     "word": "السجل / السجلات"
+    },
+    {
+     "en": "account",
+     "word": "الحساب"
+    },
+    {
+     "en": "owner",
+     "word": "المالك"
+    },
+    {
+     "en": "sign in / sign out",
+     "word": "تسجيل الدخول / تسجيل الخروج"
+    },
+    {
+     "en": "sign-in (session)",
+     "word": "جلسة الدخول"
+    },
+    {
+     "en": "sign-in name",
+     "word": "اسم الدخول"
+    },
+    {
+     "en": "password",
+     "word": "كلمة المرور"
+    },
+    {
+     "en": "invitation word",
+     "word": "كلمة الدعوة (on the owner's page also الكلمة)"
+    },
+    {
+     "en": "authenticator",
+     "word": "تطبيق المصادقة"
+    },
+    {
+     "en": "six digits",
+     "word": "الأرقام الستة"
+    },
+    {
+     "en": "device",
+     "word": "الجهاز"
+    },
+    {
+     "en": "PC",
+     "word": "الحاسوب"
+    },
+    {
+     "en": "internet",
+     "word": "الإنترنت"
+    },
+    {
+     "en": "connection badge",
+     "word": "شارة الاتصال"
+    },
+    {
+     "en": "server",
+     "word": "الخادم"
+    },
+    {
+     "en": "server resting",
+     "word": "الخادم في وضع السكون"
+    },
+    {
+     "en": "does not answer",
+     "word": "لا يستجيب"
+    },
+    {
+     "en": "closed for maintenance",
+     "word": "مغلق للصيانة"
+    },
+    {
+     "en": "version",
+     "word": "الإصدار"
+    },
+    {
+     "en": "restart",
+     "word": "إعادة التشغيل"
+    },
+    {
+     "en": "refresh",
+     "word": "تحديث"
+    },
+    {
+     "en": "go on",
+     "word": "متابعة"
+    },
+    {
+     "en": "write to us",
+     "word": "راسلنا"
+    },
+    {
+     "en": "report a problem",
+     "word": "أبلغ عن مشكلة"
+    },
+    {
+     "en": "folder Documents / Downloads",
+     "word": "المستندات / التنزيلات"
+    }
+   ],
+   "doubts": [
+    "Android's own Arabic source (read for Android 10 and 14) confirms «الإعدادات», «تثبيت», «سماح» and the new text of the switch. Samsung and Xiaomi phones may word the switch differently.",
+    "text.json, Play Protect buttons «مزيد من التفاصيل» and «التثبيت على أي حال»: two readers searched and found no source that confirms them. Look at a phone set to Arabic.",
+    "text.json, Windows buttons «مزيد من المعلومات» and «تشغيل على أي حال»: also not confirmed by any source found. Look at a Windows PC set to Arabic.",
+    "327: after a refusal the code usually reads the list again by itself, so «تحديث» is then only an extra press, without harm. The English sentence is unclear too and could name the button Refresh.",
+    "Items: the new sentences say بند / البنود, the fixed word is الفقرة. The released app uses both, so it was left.",
+    "Version: the released word list has النسخة, the new sentences say الإصدار. That is right, because النسخة means the copy here. Only 278 says النسخة التجريبية for the test version, which is the usual expression.",
+    "119 and 125: مشاريع is right for 3 to 10. If the owner ever allows more than 10 running projects, the noun form is wrong. The same holds for 76.",
+    "The button beside a finished project says افتح مرة أخرى, the sentence before it says أعد فتحه. It is understood and the button is a released row, so it was left."
+   ]
+  }
+ },
+ {
+  "lang": "tr",
+  "proposed": 22,
+  "final": {
+   "read": 483,
+   "changes": [
+    {
+     "n": 24,
+     "old": "Bu proje bitmiş, bu yüzden artık değişmiyor. Önce yeniden açın.",
+     "new": "Bu proje bitmiş, bu yüzden artık değişmiyor. Önce tekrar açın.",
+     "why": "other word: the button \"Open again\" says \"Tekrar aç\""
+    },
+    {
+     "n": 45,
+     "old": "Uygulama bakım için kapalı. Bu cihazda {0} tarihinde olanı görüyorsunuz.",
+     "new": "Uygulama bakım için kapalı. Bu cihazdaki son durumu görüyorsunuz: {0}.",
+     "why": "unnatural: {0} is day and time; needs no ending now"
+    },
+    {
+     "n": 46,
+     "old": "Sunucu dinleniyor. Bu cihazda {0} tarihinde olanı görüyorsunuz.",
+     "new": "Sunucu dinleniyor. Bu cihazdaki son durumu görüyorsunuz: {0}.",
+     "why": "unnatural: same wording as 45 and 47"
+    },
+    {
+     "n": 47,
+     "old": "İnternet yok. Bu cihazda {0} tarihinde olanı görüyorsunuz.",
+     "new": "İnternet yok. Bu cihazdaki son durumu görüyorsunuz: {0}.",
+     "why": "unnatural: same wording as 45 and 46"
+    },
+    {
+     "n": 48,
+     "old": "1 değişiklik yalnızca bu cihazda. Gönderilene kadar uygulamayı silmeyin.",
+     "new": "1 değişiklik yalnızca bu cihazda. Gönderilene kadar uygulamayı kaldırmayın.",
+     "why": "other word: uninstall is \"kaldırmak\" in 132, 440 and testers' page"
+    },
+    {
+     "n": 49,
+     "old": "{0} değişiklik yalnızca bu cihazda. Gönderilene kadar uygulamayı silmeyin.",
+     "new": "{0} değişiklik yalnızca bu cihazda. Gönderilene kadar uygulamayı kaldırmayın.",
+     "why": "other word: uninstall is \"kaldırmak\" in 132, 440 and testers' page"
+    },
+    {
+     "n": 51,
+     "old": "Bir parola seçin",
+     "new": "Bir şifre seçin",
+     "why": "other word: password is always \"şifre\" in the app"
+    },
+    {
+     "n": 165,
+     "old": "Bu cihazın belleği dolu. Yer açın, sonra tekrar deneyin.",
+     "new": "Bu cihazın depolama alanı dolu. Yer açın, sonra tekrar deneyin.",
+     "why": "other word: storage is \"depolama alanı\" (126); \"Bellek\" is Memory"
+    },
+    {
+     "n": 183,
+     "old": "Kelime yoksa hesabınızı sahibi elle açar.",
+     "new": "Davet kelimesi yoksa hesabınızı uygulamanın sahibi elle açar.",
+     "why": "unnatural: \"hesabınızı sahibi\" reads as the account's owner"
+    },
+    {
+     "n": 187,
+     "old": "Her girişte ona ihtiyacınız var. Her harfe bakın.",
+     "new": "Her girişte buna ihtiyacınız olacak. Her harfi kontrol edin.",
+     "why": "unnatural: word for word from English"
+    },
+    {
+     "n": 201,
+     "old": "Davet kelimesiyle hemen başlayabilirsiniz. Yoksa hesabınızı sahibi elle açar; bu sayfa sonra kendiliğinden açılır.",
+     "new": "Davet kelimesiyle hemen başlayabilirsiniz. Kelime yoksa hesabınızı uygulamanın sahibi elle açar; ardından bu sayfa kendiliğinden açılır.",
+     "why": "unnatural: \"Yoksa hesabınızı sahibi\" is misread; same wording as 183"
+    },
+    {
+     "n": 231,
+     "old": "Uygulamayı kapatmak çıkış yapmaz. Ortak bir cihazda her zaman çıkış yapın ki başkası projelerinizi açamasın.",
+     "new": "Uygulamayı kapatmak oturumunuzu kapatmaz. Ortak bir cihazda her zaman çıkış yapın ki başkası projelerinizi açamasın.",
+     "why": "grammar: \"kapatmak\" cannot be the one who \"çıkış yapar\""
+    },
+    {
+     "n": 241,
+     "old": "Açın, + düğmesine basın ve bu resmi taratın.",
+     "new": "Açın, + düğmesine basın ve bu resmi tarayın.",
+     "why": "grammar: \"taratın\" means have somebody scan it"
+    },
+    {
+     "n": 312,
+     "old": "Şimdi kopyala",
+     "new": "Şimdi kopya al",
+     "why": "other word: 133 says \"kopya al\"; \"Kopyala\" is the clipboard"
+    },
+    {
+     "n": 313,
+     "old": "Kopyalar, Windows bilgisayarınızdaki programda günde bir kez, orada altı haneyi yazdıktan sonra oluşturulur.",
+     "new": "Kopyaları Windows bilgisayarınızdaki program günde bir kez oluşturur. Bunun için önce orada altı rakamı yazmanız gerekir.",
+     "why": "other word: digits are \"rakam\"; who types was unclear"
+    },
+    {
+     "n": 327,
+     "old": "Sunucu bunu kabul etmedi. Sayfayı yeniden okuyup bakın.",
+     "new": "Sunucu bunu kabul etmedi. Sayfayı yenileyip bakın.",
+     "why": "unnatural: \"okuyup\" sounds like reading; the button is \"Yenile\""
+    },
+    {
+     "n": 328,
+     "old": "Yardıma ihtiyacı olan herkes bir WhatsApp düğmesi görür. Bu numaraya yazar.",
+     "new": "Yardıma ihtiyacı olan herkes bir WhatsApp düğmesi görür. Mesajlar bu numaraya gider.",
+     "why": "unnatural: the second sentence had no clear subject"
+    },
+    {
+     "n": 331,
+     "old": "500 MB'tan sonra artık kimse bir şey kaydedemez. Beklemeyin: yardım isteyin.",
+     "new": "500 MB'den sonra artık kimse bir şey kaydedemez. Beklemeyin: yardım isteyin.",
+     "why": "grammar: ending as in 77 and 391 (\"MB'den\")"
+    },
+    {
+     "n": 386,
+     "old": "Bu dosya eksik. Yeniden indirip tekrar deneyin.",
+     "new": "Bu dosya tam değil. Yeniden indirip tekrar deneyin.",
+     "why": "meaning: \"dosya eksik\" also says the file is missing"
+    },
+    {
+     "n": 399,
+     "old": "Veritabanı dolmak üzere.",
+     "new": "Veritabanı doluyor.",
+     "why": "meaning: \"dolmak üzere\" says nearly full; it appears from 300 MB"
+    },
+    {
+     "n": 405,
+     "old": "Sunucu uyku durumunda. Hiçbir şey kaybolmadı. Supabase sayfasını açın, projeyi seçin ve “Restore” düğmesine basın. Birkaç dakika sonra her şey yeniden çalışır.",
+     "new": "Sunucu dinleniyor. Hiçbir şey kaybolmadı. Supabase sayfasını açın, projeyi seçin ve “Restore” düğmesine basın. Birkaç dakika sonra her şey yeniden çalışır.",
+     "why": "other word: everywhere else the server \"dinleniyor\""
+    },
+    {
+     "n": 439,
+     "old": "Yeni sürüm {0} bu cihazda açılmadı. Son sağlam sürüm sizde duruyor.",
+     "new": "Yeni {0} sürümü bu cihazda açılmadı. Sizde son iyi sürüm var.",
+     "why": "other word: 381 to 383 say \"son iyi sürüm\"; word order too"
+    },
+    {
+     "n": 462,
+     "old": "{0}, {1} tarihli fiyatları, şablonları ve antetli kâğıdı alır. Şu anda sahip oldukları “Silinenler” bölümüne gider ve orada 30 gün kalır.",
+     "new": "{0}, {1} tarihli fiyatları, şablonları ve antetli kağıdı alır. Şu anda sahip oldukları “Silinenler” bölümüne gider ve orada 30 gün kalır.",
+     "why": "other word: the app writes \"antetli kağıdı\" without â"
+    },
+    {
+     "n": 466,
+     "old": "Hesap yeniden var.",
+     "new": "Hesap geri geldi.",
+     "why": "unnatural: 123 and 455 say \"geri geldi\", \"geri gelir\""
+    },
+    {
+     "n": 471,
+     "old": "Bu, tüm hesapların bir kopyası değil. Adı .babycopy ile biter.",
+     "new": "Bu, tüm hesapların bir kopyası değil. Doğru dosyanın adı .babycopy ile biter.",
+     "why": "meaning: \"Adı\" seemed to be the wrong file's name"
+    },
+    {
+     "n": 472,
+     "old": "Bu, anahtar dosyası değil. Adı “B.A.B.Y copy key.txt”.",
+     "new": "Bu, anahtar dosyası değil. Doğru dosyanın adı “B.A.B.Y copy key.txt”.",
+     "why": "meaning: \"Adı\" seemed to be the wrong file's name"
+    },
+    {
+     "n": 474,
+     "old": "Bu kopya eksik. Başka bir kopya seçin.",
+     "new": "Bu kopya tam değil. Başka bir kopya seçin.",
+     "why": "meaning: \"kopya eksik\" also says the copy is missing"
+    }
+   ],
+   "terms": [
+    {
+     "old": "B.A.B.Y BOQ, metraj ve keşif cetvelleri için bir programdır.",
+     "new": "B.A.B.Y BOQ, metraj cetvelleri için bir programdır.",
+     "why": "other word: bill of quantities is \"Metraj cetveli\" in the app; \"Keşif\" there means Estimate and is not in the English"
+    },
+    {
+     "old": "Kendi cihazlarınızda: uygulamanın içinde ve Documents (Windows) veya Downloads (Android) klasöründe kilitsiz dosyalar olarak.",
+     "new": "Kendi cihazlarınızda: uygulamanın içinde ve Belgeler (Windows) veya İndirilenler (Android) klasöründe kilitsiz dosyalar olarak.",
+     "why": "other word: sentences 131, 132, 448 and the testers' page say \"Belgeler\" and \"İndirilenler\""
+    },
+    {
+     "old": "“Sorun bildir” gönderdiğinizde metniniz, sürüm ve cihaz türü bize ulaşır; projelerinizden hiçbir şey ulaşmaz.",
+     "new": "“Sorun bildir” ile bir bildirim gönderdiğinizde metniniz, sürüm ve cihaz türü bize ulaşır; projelerinizden hiçbir şey ulaşmaz.",
+     "why": "grammar: a button name in the imperative cannot be the object of \"gönderdiğinizde\""
+    }
+   ],
+   "programs": [
+    {
+     "file": "notice.html",
+     "old": "B.A.B.Y BOQ'nun bu sürümü çok eski. Devam etmek için yeni sürümü indirip kurun.",
+     "new": "B.A.B.Y BOQ'un bu sürümü çok eski. Devam etmek için yeni sürümü indirip kurun.",
+     "why": "other word: the released app writes \"B.A.B.Y BOQ'un\". The text stands twice: wrappers/shared/notice.html and wrappers/android/app/src/main/assets/notice.html, line 44 in both"
+    },
+    {
+     "file": "Say.java",
+     "old": "B.A.B.Y BOQ için daha yeni bir \"Android System WebView\" veya Chrome gerekir. Düğmeye, sonra Güncelle'ye basın. Bu telefondaki işleriniz kalır.",
+     "new": "B.A.B.Y BOQ için daha yeni bir \"Android System WebView\" veya Chrome gerekir. Düğmeye, sonra Güncelle'ye basın. Bu telefondaki çalışmanız kalır.",
+     "why": "other word: \"your work\" is \"çalışmanız\" in all new sentences; \"işleriniz\" reads as jobs"
+    },
+    {
+     "file": "Say.java",
+     "old": "Kısa sürede birkaç kez kapandı. Bu telefondaki işleriniz kalır. Tekrar deneyin veya bize yazın.",
+     "new": "Kısa sürede birkaç kez kapandı. Bu telefondaki çalışmanız kalır. Tekrar deneyin veya bize yazın.",
+     "why": "other word: \"your work\" is \"çalışmanız\" in all new sentences; \"işleriniz\" reads as jobs"
+    }
+   ],
+   "left_out": [
+    "45, 46, 47: fault accepted, first reader's wording not taken: {0} is day and time (\"28 Ara, 14:05\"), so \"{0} tarihli\" does not fit; other wording given",
+    "313: fault accepted, wording improved: \"yazdıktan sonra\" did not say who types the digits"
+   ],
+   "words": [
+    {
+     "en": "project",
+     "word": "proje"
+    },
+    {
+     "en": "floor (storey)",
+     "word": "kat (\"Zemin\" is the floor surface)"
+    },
+    {
+     "en": "apartment",
+     "word": "daire"
+    },
+    {
+     "en": "room",
+     "word": "oda"
+    },
+    {
+     "en": "item",
+     "word": "kalem"
+    },
+    {
+     "en": "price",
+     "word": "fiyat"
+    },
+    {
+     "en": "rate library",
+     "word": "fiyat kütüphanesi"
+    },
+    {
+     "en": "bill of quantities",
+     "word": "metraj cetveli"
+    },
+    {
+     "en": "tender (price, document)",
+     "word": "teklif (terms, the event itself: ihale)"
+    },
+    {
+     "en": "paper (document)",
+     "word": "belge"
+    },
+    {
+     "en": "letterhead",
+     "word": "antetli kağıt"
+    },
+    {
+     "en": "template",
+     "word": "şablon"
+    },
+    {
+     "en": "save",
+     "word": "kaydet"
+    },
+    {
+     "en": "not saved",
+     "word": "kaydedilmedi"
+    },
+    {
+     "en": "kept on this device",
+     "word": "bu cihazda saklanıyor / duruyor"
+    },
+    {
+     "en": "waiting to be sent",
+     "word": "gönderilmeyi bekleyen"
+    },
+    {
+     "en": "not sent yet",
+     "word": "henüz gönderilmedi"
+    },
+    {
+     "en": "delete",
+     "word": "sil"
+    },
+    {
+     "en": "Deleted (list)",
+     "word": "Silinenler"
+    },
+    {
+     "en": "bring back",
+     "word": "geri getir"
+    },
+    {
+     "en": "copy (kept file)",
+     "word": "kopya; make a copy: kopya al"
+    },
+    {
+     "en": "copy (to the clipboard)",
+     "word": "kopyala"
+    },
+    {
+     "en": "locked copy",
+     "word": "kilitli kopya"
+    },
+    {
+     "en": "key file for the copies",
+     "word": "anahtar dosyası"
+    },
+    {
+     "en": "backup",
+     "word": "yedek"
+    },
+    {
+     "en": "account",
+     "word": "hesap"
+    },
+    {
+     "en": "sign in / sign out",
+     "word": "giriş yap / çıkış yap"
+    },
+    {
+     "en": "sign-in name",
+     "word": "giriş adı"
+    },
+    {
+     "en": "password",
+     "word": "şifre"
+    },
+    {
+     "en": "invitation word",
+     "word": "davet kelimesi"
+    },
+    {
+     "en": "authenticator",
+     "word": "kimlik doğrulama uygulaması"
+    },
+    {
+     "en": "six digits",
+     "word": "altı rakam"
+    },
+    {
+     "en": "device",
+     "word": "cihaz"
+    },
+    {
+     "en": "storage of the device",
+     "word": "depolama alanı"
+    },
+    {
+     "en": "internet",
+     "word": "internet"
+    },
+    {
+     "en": "connection badge",
+     "word": "bağlantı rozeti"
+    },
+    {
+     "en": "server",
+     "word": "sunucu"
+    },
+    {
+     "en": "server is resting",
+     "word": "sunucu dinleniyor"
+    },
+    {
+     "en": "maintenance",
+     "word": "bakım"
+    },
+    {
+     "en": "version",
+     "word": "sürüm"
+    },
+    {
+     "en": "last good version",
+     "word": "son iyi sürüm"
+    },
+    {
+     "en": "restart",
+     "word": "yeniden başlat"
+    },
+    {
+     "en": "uninstall",
+     "word": "kaldır"
+    },
+    {
+     "en": "finished project",
+     "word": "bitmiş proje (label: Bitti)"
+    },
+    {
+     "en": "running project",
+     "word": "devam eden proje"
+    },
+    {
+     "en": "open again (finished project)",
+     "word": "tekrar aç"
+    },
+    {
+     "en": "open the app again (after maintenance)",
+     "word": "yeniden aç"
+    },
+    {
+     "en": "owner of the app",
+     "word": "uygulamanın sahibi"
+    },
+    {
+     "en": "report a problem",
+     "word": "sorun bildir"
+    },
+    {
+     "en": "refresh",
+     "word": "yenile"
+    }
+   ],
+   "doubts": [
+    "Testers' page, Android: \"Diğer ayrıntılar\" (Play Protect, More details) is not confirmed. One web search did not find the button text; some phones may show \"Daha fazla ayrıntı\". A screenshot from one phone set to Turkish would settle it.",
+    "Testers' page: the other system names look right to me from memory, not from a device: \"Ayarlar\", \"Bu kaynaktan izin ver\", \"Yükle\", \"Yine de yükle\", \"İzin ver\", and for Windows \"Ek bilgi\", \"Yine de çalıştır\", \"Belgeler\". A phone or PC set to English or Arabic shows other words.",
+    "\"Try again\" inside sentences is \"tekrar deneyin\" in most rows and \"yeniden deneyin\" in 143, 144, 151, 153, 407, 467, 469, 470. Both are clear, so I left them.",
+    "Sentence 24 now follows the button \"Tekrar aç\", as 118 does. Sentence 103 (\"{0} yeniden açık\") is clear and stays.",
+    "313 is now two sentences and 13 characters longer. It stands on the owner's page as a normal paragraph, not on a button.",
+    "I checked by script that all 27 old sentences stand word for word under their numbers, that placeholders match, and that no new sentence has \"|\" or a line break. The old texts of terms and programs each occur exactly once on the page."
+   ]
+  }
+ }
+]

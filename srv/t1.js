@@ -1,0 +1,73 @@
+// accounts: the owner and his second lock, the word, the same address twice, a new password, the lost phone, block and remove
+const crypto=require('crypto');
+require('./lib.js').go(async L=>{ const {st,auth,as,rpc,get,no,sql,is,up,inn,second,code,claims}=L;
+ console.log('--- the owner and the second lock');
+ const o1=await up('owner@example.com','Owner','owner-password-1','07501'), oid=o1.b.user.id, T1=o1.b.access_token; is('sign-up gives a session at once',[o1.s,!!T1],[200,true]);
+ is('make_owner: no such account',(await sql('select private.make_owner(gen_random_uuid()) r'))[0].r,'no such account');
+ is('make_owner from the dashboard, before any authenticator',(await sql('select private.make_owner($1::uuid) r',[oid]))[0].r,'ok');
+ is('his page knows: the owner, not unlocked, no authenticator yet',await rpc(T1,'my_state').then(x=>[x.owner,x.unlocked,x.factor,x.person]),[true,false,false,'open']);
+ const NIL='00000000-0000-0000-0000-000000000000', OWN=[['admin_state',{}],['admin_account',{p_target:oid,p_do:'block'}],['admin_word',{}],['admin_config',{p:{}}],['admin_password',{p_target:oid}],['admin_release',{p:{}}],['admin_report_done',{p_id:1}],['admin_copy_list',{}],['admin_copy_piece',{p_company:NIL,p_project:'x'}],['admin_copy_done',{p_info:{}}],['admin_copy_opened',{p_at:'2026-12-01T00:00:00Z'}],['admin_back_put',{p_step:'s',p_n:1,p_rows:[]}],['admin_back_account',{p:{}}],['admin_back_project',{p_step:'s',p_company:NIL,p_from:'x',p_name:null,p_person:oid}]], shut=t=>Promise.all(OWN.map(([f,a])=>no(rpc(t,f,a)))).then(r=>[...new Set(r)]);
+ is('without the code every function of the owner refuses',await shut(T1),['NO 403 42501 not allowed']);
+ const z=await second(T1); is('authenticator taken in: the pass says aal2',claims(z.t).aal,'aal2'); const O={t:z.t,id:oid};
+ const again=await inn('owner@example.com','owner-password-1'), T0=again.b.access_token; is('the password alone on another computer: all of them refuse',await shut(T0),['NO 403 42501 not allowed']);
+ is('the password alone: a second authenticator cannot be added',(await auth('POST','/factors',{factor_type:'totp',friendly_name:'thief'},T0)).b,/insufficient_aal|AAL2/);
+ is('his page knows: owner, not unlocked, there is an authenticator',await rpc(T0,'my_state').then(x=>[x.owner,x.unlocked,x.factor]),[true,false,true]);
+ const rr=await auth('POST','/token?grant_type=refresh_token',{refresh_token:z.b.refresh_token}); is('the renewed pass keeps the second lock open',claims(rr.b.access_token).aal,'aal2'); is('and works',await no(rpc(rr.b.access_token,'admin_state')),/^DONE/);
+ is('with the code: open',await rpc(O.t,'admin_state').then(x=>x.accounts.length),'1');
+ is('the functions of the dashboard are not in the app',[await no(as(O.t,'select private.rescue_owner($1::uuid)',[oid])),await no(as(O.t,'select private.make_owner($1::uuid)',[oid]))],['NO 42501 permission denied for function rescue_owner','NO 42501 permission denied for function make_owner']);
+ is('nor the table of the word',await no(as(O.t,'select * from private.word')),/permission denied/);
+
+ console.log('--- the word'); const use=(t,w)=>rpc(t,'invite_use',{p_word:w});
+ const w=await rpc(O.t,'admin_word',{p_on:true,p_new:true,p_places:3}); is('a new word',w.word,/^[2-9A-Z]{4}-[2-9A-Z]{4}$/);
+ const A=(await up('a@example.com','Azad',null,'0750 2')).b.access_token, gid=claims(A).sub;
+ is('signed up: waits',await rpc(A,'my_state').then(x=>[x.person,x.companies.length]),['waiting',0]);
+ is('the word is not in the pass, name and phone are in the profile',[JSON.stringify(claims(A)).includes(w.word),(await as(A,'select name,phone from public.profiles'))[0]],[false,{name:'Azad',phone:'0750 2'}]);
+ is('a wrong word',await use(A,'XXXX-YYYY'),'wrong');
+ is('the right word in small letters, without the line, with spaces',await use(A,' '+w.word.toLowerCase().replace('-','')+' '),'in');
+ is('he is in',await rpc(A,'my_state').then(x=>[x.person,x.companies[0].may]),['open',10]);
+ is('a second time: still in, uses no second place',[await use(A,w.word),(await rpc(O.t,'admin_state')).word.used],['in',1]);
+ const g=(await up('g@example.com','Guess')).b.access_token; let r=[]; for(let i=0;i<7;i++) r.push(await use(g,'AAAA-AAA'+i)); is('seven guesses',r.join(' '),'wrong wrong wrong wrong wrong later later');
+ is('and then the right one is not looked at',await use(g,w.word),'later');
+ console.log('--- twelve people at the same moment, two places left');
+ const P=[]; for(let i=0;i<12;i++) P.push((await up('p'+i+'@example.com','P'+i)).b.access_token);
+ r=await Promise.all(P.map(t=>use(t,w.word))); const F=P[r.indexOf('full')]; is('two in, ten full',[r.filter(x=>x==='in').length,r.filter(x=>x==='full').length],[2,10]);
+ await rpc(O.t,'admin_word',{p_on:false}); is('switched off',await use(F,w.word),'off');
+ const w2=await rpc(O.t,'admin_word',{p_on:true,p_new:true,p_places:15}); is('changed: the old word is dead, the new one works',[await use(F,w.word),await use(F,w2.word)],['wrong','in']);
+
+ console.log('--- the same address again');
+ const d=await up('a@example.com','Somebody','another-password'); is('a clear answer',[d.s,d.b.error_code||d.b.code],[422,'user_already_exists']);
+ is('and nothing changed for Azad',(await inn('a@example.com','secret-a@example.com')).s,'200'); is('big letters are the same address',(await up('A@Example.com')).s,'422');
+ is('a weak password',(await up('q@example.com','q','short')).b,/weak_password/);
+ is('a person cannot make himself owner or approved',await no(as(P[0],'update public.profiles set is_admin=true')),/permission denied/);
+
+ console.log('--- a new password by the owner');
+ const a2=(await inn('a@example.com','secret-a@example.com')).b, S=(t,co,p,x)=>rpc(t,'doc_save',{p_company:co,p_person:claims(t).sub,p_path:p,p_op:'set',p_data:x||{}}), home=(await rpc(A,'my_state')).home;
+ is('he works',await no(S(A,home,'p/V1',{name:'Villa'})),/"rev"/);
+ is('nobody else can do it: a person',await no(rpc(P[0],'admin_password',{p_target:gid})),/42501/); is('the owner without the code',await no(rpc(again.b.access_token,'admin_password',{p_target:gid})),/42501/); is('nobody signed in',await no(rpc(null,'admin_password',{p_target:gid})),/permission denied/);
+ const pw=await rpc(O.t,'admin_password',{p_target:gid}); is('the password',pw,/^[2-9A-Z]{4}-[2-9A-Z]{4}-[2-9A-Z]{4}$/);
+ is('old sign-ins cannot be renewed',(await auth('POST','/token?grant_type=refresh_token',{refresh_token:a2.refresh_token})).b,/refresh_token_not_found|session_not_found/);
+ is('the old pass (good for an hour) reads nothing',await no(get(A,'documents?select=path')),'NO 401 PT401 signed_out'); is('and writes nothing',await no(S(A,home,'p/V2')),'NO 401 PT401 signed_out'); is('the page is told',(await rpc(A,'my_state')).person,'signed_out');
+ is('the old password is dead',(await inn('a@example.com','secret-a@example.com')).b,/invalid_credentials/);
+ const n=(await inn('a@example.com',pw)).b.access_token; is('with the new one: only "choose your own"',[(await rpc(n,'my_state')).person,await no(S(n,home,'p/V2'))],['choose_password','NO 403 42501 choose_password']);
+ is('the same password again is refused',(await auth('PUT','/user',{password:pw,current_password:pw},n)).b,/same_password/);
+ const ch=await auth('PUT','/user',{password:'my-own-password',current_password:pw},n); is('his own',ch.s,'200'); is('at once open again, same sign-in',[(await rpc(n,'my_state')).person,/rev/.test(await no(S(n,home,'p/V2')))],['open',true]);
+ is('it is in the log',(await get(O.t,'admin_log?select=act&order=id&target=eq.'+gid)).map(x=>x.act),['came in with the word','new password']);
+ is('the owner cannot do it to himself this way',await no(rpc(O.t,'admin_password',{p_target:O.id})),/himself/);
+ const n2=(await inn('a@example.com','my-own-password')).b.access_token; await auth('PUT','/user',{password:'my-own-password-2',current_password:'my-own-password'},n2); is('change of password by himself ends his other devices',[(await rpc(n,'my_state')).person,(await rpc(n2,'my_state')).person],['signed_out','open']);
+ is('changing the password without the old one is refused (a phone left open)',(await auth('PUT','/user',{password:'thief-password'},n2)).b,/current_password_required/);
+
+ console.log('--- the owner forgets / loses the phones'); is('only for the owner',await no(sql('select private.rescue_owner($1::uuid)',[gid])),/not the owner/);
+ const rp=(await sql('select private.rescue_owner($1::uuid) r',[oid]))[0].r; is('his old pass is dead',await no(rpc(O.t,'admin_state')),'NO 401 PT401 signed_out');
+ let y=(await inn('owner@example.com',rp)).b.access_token; is('new password: must choose',(await rpc(y,'my_state')).person,'choose_password'); await auth('PUT','/user',{password:'owner-password-2',current_password:rp},y);
+ is('still the owner, the lost phone is out, nothing opens without a code',[await rpc(y,'my_state').then(x=>[x.owner,x.factor,x.unlocked]),await no(rpc(y,'admin_state'))],[[true,false,false],'NO 403 42501 not allowed']); const z2=await second(y); is('new phone: open again, nobody has to help',(await rpc(z2.t,'my_state')).unlocked,'true');
+ const z3=await second(z2.t); is('a second authenticator with the second lock open',z3.s,'200'); const one=(await inn('owner@example.com','owner-password-2')).b.access_token; is('the code of the second phone works too',(await code(one,z3.id,z3.secret)).s,'200');
+
+ console.log('--- block, remove'); const own=o=>rpc(z2.t,'admin_account',{p_target:gid,p_do:o});
+ is('remove somebody who works: refused',await no(own('remove')),/block first/); await own('block'); is('blocked: told so, nothing opens',[(await rpc(n2,'my_state')).person,await no(get(n2,'documents?select=path'))],['blocked','NO 403 42501 account_closed']);
+ is('a blocked person can still write to the owner',await rpc(n2,'report_send',{p_kind:'problem',p_text:'why?'}),'ok');
+ await own('unblock'); is('open again, everything is there',[(await rpc(n2,'my_state')).person,(await get(n2,'documents?select=path&order=path')).map(x=>x.path)],['open',['p/V1','p/V2']]); await own('block');
+ await own('remove'); is('removed with everything',(await sql('select (select count(*) from auth.users where id=$1)+(select count(*) from public.companies where id=$2)+(select count(*) from public.documents where company=$2) n',[gid,home]))[0].n,'0'); is('his pass is dead',(await rpc(n2,'my_state')).person,'signed_out');
+ is('the owner cannot block or remove himself',[await no(rpc(z2.t,'admin_account',{p_target:oid,p_do:'block'})),await no(rpc(z2.t,'admin_account',{p_target:oid,p_do:'remove'}))],['NO 400 22023 invalid: not yourself','NO 400 22023 invalid: not yourself']);
+ console.log('--- for comparison: the admin address of the sign-in service'); const b64=x=>Buffer.from(JSON.stringify(x)).toString('base64url'), h=b64({alg:'HS256',typ:'JWT'})+'.'+b64({role:'service_role',aud:'authenticated',exp:Math.floor(Date.now()/1000)+600}), svc=h+'.'+crypto.createHmac('sha256',st.secret).update(h).digest('base64url');
+ const b=(await inn('p1@example.com','secret-p1@example.com')).b, u=await auth('PUT','/admin/users/'+b.user.id,{password:'from-admin-address'},svc); is('PUT /admin/users ends the sign-ins too',[u.s,(await auth('POST','/token?grant_type=refresh_token',{refresh_token:b.refresh_token})).s],[200,400]);
+});

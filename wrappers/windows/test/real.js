@@ -1,0 +1,24 @@
+// The real page of the BOQ app in the program. PAGE = the online edition, readable (window.__ev), built for the address http://127.0.0.1:PORT with a free PORT:
+//   bash tests_2a/page.sh http://127.0.0.1:18473 sb_publishable_test page.html        (S/wt/7a)
+//   PAGE=page.html LIBS=<boq/lib> xvfb-run -a node test/real.js
+'use strict';
+const { world, py, run, ok, same, until, nap, DIR, KEYS } = require('./drv.js'), fs = require('fs'), path = require('path'), cp = require('child_process');
+const html = fs.readFileSync(process.env.PAGE, 'utf8'), url = /connect-src (http:\/\/127\.0\.0\.1:(\d+)) /.exec(html); if (!url) throw new Error('PAGE must be built for http://127.0.0.1:PORT');
+run({
+  'the real page': async () => {
+    const w = await world({ html, port: +url[2] }), L = await w.launch({ BABY_LOOK_MS: '3000' }), ev = (js, ms) => L.w.evaluate(js => window.__ev(js), js, ms), form = () => until(() => L.w.evaluate(() => document.querySelectorAll('#wgBox input[type=password]').length === 1), 60000, 'the form to sign in');
+    await form(); ok(true, 'the form to sign in stands there'); await until(() => /started 1/.test(w.said()), 60000, 'started'); ok(true, 'the page says started'); same(await ev('HOST.info').then(i => [i.kind, i.program, i.page.n, i.page.own]), ['windows', 100, 1, true], 'the page knows the program');
+    same(await L.w.evaluate(async () => { const F = ['600 16px Archivo', '500 16px "IBM Plex Sans"', '400 16px "IBM Plex Mono"']; await Promise.all(F.map(x => document.fonts.load(x))); await document.fonts.load('600 16px "Noto Sans Arabic"', 'پرۆژە'); return F.every(x => document.fonts.check(x)) && document.fonts.check('600 16px "Noto Sans Arabic"', 'پرۆژە'); }), true, 'its own fonts');
+    same(await L.w.evaluate(async () => { await window.__ev('xlsxLib(true)'); const X = window.XLSX, b = X.utils.book_new(); X.utils.book_append_sheet(b, X.utils.aoa_to_sheet([['پرۆژە', 1]]), 'A'); return X.read(X.write(b, { type: 'array', bookType: 'xlsx' }), { type: 'array' }).Sheets.A.A1.v; }), 'پرۆژە', 'Excel');
+    same(await L.w.evaluate(async () => { await window.__ev('pl3dLib()'); return window.THREE && window.THREE.REVISION; }), '128', '3D');
+    same(await L.w.evaluate(async () => { const P = await window.__ev('pdfLib()'), t = '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 100]>>endobj\ntrailer<</Root 1 0 R>>', d = await P.getDocument({ data: new TextEncoder().encode(t), isEvalSupported: false }).promise; return P.version + '|' + d.numPages; }), '4.10.38|1', 'the PDF reader');
+    const f = await ev(`HOST.ask('paper',{name:'پێشنیار',html:'<!doctype html><html lang="ckb" dir="rtl"><meta charset="utf-8"><link rel="stylesheet" href="/lib/fonts.css"><style>body{font-family:"Noto Sans Arabic"}</style><p>پێشنیاری نرخ</p>'})`); ok(fs.statSync(f.file).size > 3000, 'a paper', f); const fonts = cp.spawnSync('pdffonts', [f.file], { encoding: 'utf8' }).stdout; ok(!fonts || /NotoSansArabic/.test(fonts), 'with its font', fonts);
+    same((await ev(`HOST.ask('copy',{who:'A 1',name:'Villa',day:'2026-12-26',text:'{}',first:true})`)).file, path.join(w.docs, 'Documents/B.A.B.Y BOQ/Copies/A 1/2026-12-26 Villa.json'), 'a copy');
+    // a newer version, made as the owner makes it
+    const out = path.join(w.dir, 'new'), p = path.join(w.dir, 'page.html'); py(path.join(DIR, '../release/release.py'), 'make', p, '--n', '2', '--name', '1.0.1', '--key', KEYS + '/update.pem', '--out', out, '--test', url[1]); const b = JSON.parse(fs.readFileSync(path.join(out, fs.readdirSync(out).find(x => x.endsWith('.version')))));
+    same([b.v, b.items.length], [1, 1], 'the packed new version'); for (const i of b.items) { w.S.files[JSON.parse(i.m).file] = Buffer.from(i.data, 'base64'); w.S.latest = { m: i.m, s: i.s }; } await L.w.evaluate(() => { localStorage.mine = 'typed'; });
+    same(await ev(`HOST.ask('look')`), { state: 'ready', n: 2, name: '1.0.1' }, 'is taken'); await ev(`void HOST.ask('restart')`); await until(() => /started 2/.test(w.said()), 60000, 'started 2'); await form(); same([await ev('HOST.info.page.n'), await L.w.evaluate(() => localStorage.mine)], [2, 'typed'], 'and stands there after Restart, with what was typed');
+    const ask = await L.t('asked'); ok(ask.every(u => u.startsWith(url[1] + '/')), 'nothing was asked from anybody but the server', ask.filter(u => !u.startsWith(url[1] + '/'))); const E = (await L.t('errors')).filter(x => /Content Security|integrity|Uncaught/i.test(x)); same(E, [], 'the content rule refused nothing, no error'); await L.close();
+    w.S.mode = 'dead'; const M = await w.launch(); await until(() => (w.said().match(/started 2/g) || []).length === 2, 60000, 'started'); ok(true, 'it starts without a line too'); await M.close();
+  },
+});

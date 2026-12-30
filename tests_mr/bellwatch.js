@@ -1,0 +1,3 @@
+// MR_BELL=<file>: watches the remembered bell during a whole test. Four times a second, while nothing is being saved: is the list the bell remembers still what a fresh look gives? Twice wrong in a row is written into the file
+module.exports=()=>{ let was=''; setInterval(()=>{ try{ if(!window.__ev) return; const r=window.__ev('typeof alHad!=="undefined"&&alHad&&P&&view==="project"&&!busy&&alMade===dataNow()?(()=>{ const w=T("planned by today"), f=L=>JSON.stringify(L.map(a=>[a.lvl,a.t,String(a.d||"").endsWith(w)?String(a.d).replace(/[^ ]+(?=% [^%]*$)/,""):a.d])), a=f(alHad), b=f(quantOnce(computeAlerts)); return a===b?"":[alMade,tab,a,b].join("\\n"); })():""');
+  if(r&&r===was) console.log('BELLBAD '+r); was=r; }catch(e){ was=''; } },250); };

@@ -1,0 +1,11 @@
+The two public keys that the programs carry (nothing secret; made by release.py keys).
+update
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgA5qSsPVLqoZ3EnZ4o9cqtjG7cN+
+niMEJuJ4o1RFV9pbGxqTTTmtvb3ROhMM4drRB2+OuLiP2cOVnuMDfMZEeA==
+-----END PUBLIC KEY-----
+spare
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAElaC1npQASfmKbYJGRV2tJ8xFTUBj
+y1dqLE4pHzoPpxvDNaSNadodVE21JSTuLqfFeQPeQzpbIhpuoYABLV8f9Q==
+-----END PUBLIC KEY-----

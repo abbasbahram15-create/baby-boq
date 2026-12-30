@@ -1,0 +1,23 @@
+const LIB=process.env.WT+'/srv/lib.js';
+require(LIB).go(async L=>{ const {st,rpc,no,sql}=L;
+ const one=async(q,a)=>(await sql(q,a))[0], T=async(n,f)=>{ const t=Date.now(); let r; try{ r=await f(); }catch(e){ r='ERR '+(e.status||'')+' '+e.message; } console.log(n.padEnd(70),(Date.now()-t)+' ms',JSON.stringify(r).slice(0,150)); return r; };
+ const a=await st.person('Big'); const P=+process.argv[2]||30, R=+process.argv[3]||3000;
+ const save=(p,path,data,op,x)=>rpc(p.token,'doc_save',Object.assign({p_company:p.home,p_person:p.id,p_path:path,p_op:op||'set',p_data:data,p_form:1},x)), ps=(p,id,what)=>rpc(p.token,'project_set',{p_company:p.home,p_person:p.id,p_project:id,p_do:what,p_form:1});
+ const fill=async(id,n,state)=>{ await sql("insert into public.projects(company,id,state,deleted_at,created_by) values($1,$2,$3,case when $3='deleted' then now() end,$4)",[a.home,id,state,a.id]);
+  await sql(`insert into public.documents(company,path,data,rev,created_by,updated_by) select $1::uuid,'p/'||$2,jsonb_build_object('name',$2::text),nextval('private.rev'),$3::uuid,$3::uuid union all select $1::uuid,'p/'||$2||'/lineItems/i'||i,jsonb_build_object('name','Tile '||i,'materialId','x'||i,'roomId','r'||(i%60),'qty',i*1.5,'unit','m2','k',repeat(md5(i::text),8)),nextval('private.rev'),$3::uuid,$3::uuid from generate_series(1,$4::int) i`,[a.home,id,a.id,n]); };
+ for(let i=0;i<P;i++) await fill('D'+i,R,'deleted');
+ for(let i=0;i<9;i++) await fill('L'+i,R,'running');
+ await sql("update public.companies set bytes=(select coalesce(sum(size),0) from public.documents d join public.projects p on p.company=d.company and p.id=d.project and p.state='running' where d.company=$1) where id=$1",[a.home]); await sql('analyze');
+ console.log(await one("select count(*)::int n, sum(size)::bigint b, (select bytes from public.companies where id=$1) live from public.documents where company=$1",[a.home]));
+ await T('delete project of '+R+' lines beside '+P+' deleted ones',()=>ps(a,'L0','delete'));
+ await T('bring it back',()=>ps(a,'L0','back'));
+ await T('delete again',()=>ps(a,'L0','delete'));
+ // singles
+ await sql("insert into public.history(company,path,op,rev,who,typed_at,old,made,made_by,step) select $1::uuid,'p/L1/lineItems/h'||i,'delete',1,$2::uuid,now(),jsonb_build_object('name','Tile '||i,'k',repeat(md5(i::text),8)),now(),$2::uuid,'st'||(i/60) from generate_series(1,$3::int) i",[a.home,a.id,+process.argv[4]||60000]);
+ await sql("insert into public.bin(company,step,label,project,by,n) select $1::uuid,step,'x','L1',$2::uuid,count(*) from public.history where company=$1 and step like 'st%' group by step",[a.home,a.id]);
+ console.log(await one("select count(*)::int n, sum(pg_column_size(old))::bigint b from public.history where company=$1 and op='delete' and old is not null",[a.home]));
+ for(let i=1;i<6;i++) await T('one line deleted',()=>save(a,'p/L1/lineItems/i'+i,null,'delete',{p_step:'z'+i,p_label:'l'}));
+ await T('a line saved',()=>save(a,'p/L1/lineItems/i9',{name:'q'}));
+ await T('a room of 50 deleted',()=>rpc(a.token,'docs_delete',{p_company:a.home,p_person:a.id,p_paths:[...Array(50)].map((_,i)=>'p/L1/lineItems/i'+(100+i)),p_step:'room',p_label:'r',p_form:1}));
+ console.log(await one("select count(*)::int n, sum(pg_column_size(old))::bigint b from public.history where company=$1 and op='delete' and old is not null",[a.home]));
+});

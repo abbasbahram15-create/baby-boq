@@ -1,0 +1,5 @@
+// The inner address of the programs, for tests in an ordinary browser: the page at /boq/, the libraries and fonts at /lib/
+const http=require('http'), fs=require('fs'), path=require('path'), LIB=path.join(__dirname,'..','boq','lib'), TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.woff2':'font/woff2'};
+exports.serve=(file)=>new Promise(ok=>{ const s=http.createServer((q,r)=>{ const p=decodeURIComponent(q.url.split('?')[0]), f=p==='/boq/'||p==='/'?file:/^\/lib\/[\w./-]+$/.test(p)&&!p.includes('..')?path.join(LIB,p.slice(5)):null;
+  if(!f||!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':TYPE[path.extname(f)]||'application/octet-stream','cache-control':'no-store'}); fs.createReadStream(f).pipe(r); });
+  s.listen(0,'127.0.0.1',()=>ok({url:'http://127.0.0.1:'+s.address().port+'/boq/',show:f=>{ file=f; },stop:()=>new Promise(y=>{ s.closeAllConnections&&s.closeAllConnections(); s.close(y); })})); });

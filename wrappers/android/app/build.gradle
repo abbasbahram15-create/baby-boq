@@ -1,0 +1,67 @@
+// B.A.B.Y BOQ for Android: the page lies inside the file, newer signed pages come from our own server.
+// Release signing comes from the environment (never from files in the repository), see ../build.sh:
+//   BABY_KEYSTORE (path to the .p12/.jks), BABY_KEYSTORE_PASSWORD, BABY_KEY_ALIAS, BABY_KEY_PASSWORD
+plugins { id 'com.android.application' }
+
+def env = { String k, String usual -> System.getenv(k) ?: usual }
+android {
+    namespace 'com.babyengineering.boq'
+    compileSdk 36
+    buildToolsVersion "36.0.0"
+    defaultConfig {
+        applicationId "com.babyengineering.boq"      // for ever: another name is another program on the phone
+        minSdk 28
+        targetSdk 36
+        versionCode 100                              // the file of December has 1; every file that goes out gets a higher number
+        versionName "1.0.0"
+        buildConfigField "boolean", "TRIAL", "false"
+        buildConfigField "long", "START_MS", "90000L"   // a new version must have said "started" by then. Twice the time of Windows: a cheap phone that saves its battery is slow
+        buildConfigField "long", "LOOK_MS", "10000L"
+        buildConfigField "int", "MIN_WEBVIEW", "111"
+    }
+    signingConfigs {
+        release {
+            def ks = System.getenv("BABY_KEYSTORE")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("BABY_KEYSTORE_PASSWORD")
+                keyAlias env("BABY_KEY_ALIAS", "baby-boq")
+                keyPassword env("BABY_KEY_PASSWORD", System.getenv("BABY_KEYSTORE_PASSWORD"))
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("BABY_KEYSTORE")) signingConfig signingConfigs.release
+        }
+        // only for the simulated phones: may be looked into from outside, may talk to a server on this computer, short waits. build.sh refuses it for a real file
+        trial {
+            debuggable true
+            matchingFallbacks = ['release']
+            signingConfig System.getenv("BABY_KEYSTORE") ? signingConfigs.release : signingConfigs.debug
+            buildConfigField "boolean", "TRIAL", "true"
+            buildConfigField "long", "START_MS", env("BABY_START_MS", "90000") + "L"
+            buildConfigField "long", "LOOK_MS", env("BABY_LOOK_MS", "10000") + "L"
+            buildConfigField "int", "MIN_WEBVIEW", env("BABY_MIN_WEBVIEW", "111")
+        }
+    }
+    // tests of a program update need a second number: BABY_TRIAL_CODE=101
+    applicationVariants.configureEach { v -> if (v.buildType.name == 'trial' && System.getenv("BABY_TRIAL_CODE")) v.outputs.configureEach { it.versionCodeOverride = Integer.parseInt(System.getenv("BABY_TRIAL_CODE")) } }
+    // page.html, page.json, the libraries and the two public keys, laid ready by ../build.sh (never in the repository)
+    if (System.getenv("BABY_ASSETS")) sourceSets.main.assets.srcDir System.getenv("BABY_ASSETS")
+    testBuildType 'release'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    lint { checkReleaseBuilds false; abortOnError true; checkOnly 'NewApi', 'InlinedApi', 'MissingPermission' }      // calls that Android 9 does not have
+    dependenciesInfo { includeInApk false; includeInBundle false }
+}
+
+// no libraries in the APK: it holds only this program's own code. These two are for the tests on this computer
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}

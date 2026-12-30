@@ -1,0 +1,6 @@
+// What the unit tests load as "the online edition" is what the build puts into the page
+const {test}=require('node:test'), A=require('node:assert'), fs=require('fs'), path=require('path'), cp=require('child_process'), os=require('os'), {cut}=require('./web_src.js');
+const D=path.join(__dirname,'..'), COPY=/-----BEGIN PUBLIC KEY-----([^-]+)/.exec(fs.readFileSync(path.join(D,'../wrappers/keys/copy.pub.pem'),'utf8'))[1].replace(/\s/g,''), out=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'marks-')),'p.html');
+cp.execFileSync('python3',['build.py','boq-web'],{cwd:D,env:Object.assign({},process.env,{BOQ_OUT:out,BOQ_URL:'https://standin.example.test',BOQ_KEY:'k'}),stdio:'pipe'}); const page=fs.readFileSync(out,'utf8');
+for(const f of ['oq_core.js','rules_core.js','web_store.js','web_state.js','web_dev.js','web_gate.js','web_late.js','web_owner.js','web_vault.js','web_prog.js','features13.js','features20.js','features4.js']) test(f+' stands in the page exactly as the tests cut it',()=>A.ok(page.includes(cut(fs.readFileSync(path.join(D,f),'utf8')).replace('%%BOQ_URL%%','https://standin.example.test').replace('%%BOQ_KEY%%','k').replace('%%BOQ_WA%%','').replace('%%COPY_KEY%%',COPY).replace('%%BOQ_PUBS%%','')),f));
+test('no mark is left in the page',()=>A.ok(!/\/\*w:|:w\*\/|\/\*o:\*\/|\/\*:o\*\/|@\{(web|old|boq|full)/.test(page)));

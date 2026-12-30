@@ -1,0 +1,32 @@
+// a small writer of IFC4 files the way Revit writes them: levels with walls (straight or an arc through three points), rooms (outline of straight pieces and arcs), doors and windows
+// ifc({unit:'mm'|'m', rot:degrees, mirror:true, old:true (IFC 2x3 curves), levels:[{name,z,walls:[{a,b,t,m?,h?,ops:[{kind,s,w,h,sill}]}],rooms:[{name,no,o:[[x,y] or {m:[x,y]} (middle of an arc between its neighbours)]}]}]})
+module.exports=function ifc(m){ const U=m.unit==='m'?1:1000, L=[]; let n=100; const f=v=>{ const s=(Math.round(v*1e7)/1e7).toString(); return /[.e]/.test(s)?s:s+'.'; }, add=t=>{ L.push('#'+(++n)+'='+t+';'); return '#'+n; };
+  const rot=(m.rot||0)*Math.PI/180, T=p=>{ let [x,y]=p; if(m.mirror) x=-x; return [(x*Math.cos(rot)-y*Math.sin(rot)+(m.dx||0))*U,(x*Math.sin(rot)+y*Math.cos(rot)+(m.dy||0))*U]; };
+  let g=0; const id=()=>"'"+('G'+String(++g)).padEnd(22,'0')+"'";
+  const indexed=(ps,segs)=>{ const l=add('IFCCARTESIANPOINTLIST2D(('+ps.map(p=>'('+p.map(f).join(',')+')').join(',')+'))'); return add('IFCINDEXEDPOLYCURVE('+l+','+(segs?'('+segs.map(s=>(s.length===3&&s.arc?'IFCARCINDEX':'IFCLINEINDEX')+'(('+s.join(',')+'))').join(',')+')':'$')+',.F.)'); };
+  // the same line written the older way (IFC 2x3): pieces of IFCPOLYLINE and IFCTRIMMEDCURVE on a circle
+  const pt2=p=>add('IFCCARTESIANPOINT(('+p.map(f).join(',')+'))'), trimmed=(ps,segs)=>{ const one=s=>{ if(!s.arc) return add('IFCPOLYLINE(('+s.map(i=>pt2(ps[i-1])).join(',')+'))'); const [a,b,c]=s.map(i=>ps[i-1]), D=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1])), q=p=>p[0]*p[0]+p[1]*p[1], o=[(q(a)*(b[1]-c[1])+q(b)*(c[1]-a[1])+q(c)*(a[1]-b[1]))/D,(q(a)*(c[0]-b[0])+q(b)*(a[0]-c[0])+q(c)*(b[0]-a[0]))/D];
+      const ci=add('IFCCIRCLE('+add('IFCAXIS2PLACEMENT2D('+pt2(o)+',$)')+','+f(Math.hypot(a[0]-o[0],a[1]-o[1]))+')'); return add('IFCTRIMMEDCURVE('+ci+',('+pt2(a)+'),('+pt2(c)+'),'+(D>0?'.T.':'.F.')+',.CARTESIAN.)'); };
+    if(segs.length===1) return one(segs[0]); return add('IFCCOMPOSITECURVE(('+segs.map(s=>add('IFCCOMPOSITECURVESEGMENT(.CONTINUOUS.,.T.,'+one(s)+')')).join(',')+'),.F.)'); };
+  const line=(ps,segs)=>m.old?trimmed(ps,segs):indexed(ps,segs);
+  const zero=add('IFCCARTESIANPOINT((0.,0.,0.))'), Z=add('IFCDIRECTION((0.,0.,1.))'), X=add('IFCDIRECTION((1.,0.,0.))'), ax=add('IFCAXIS2PLACEMENT3D('+zero+',$,$)'), ctx=add("IFCGEOMETRICREPRESENTATIONCONTEXT($,'Model',3,1.E-05,"+ax+",$)");
+  const un=add('IFCUNITASSIGNMENT(('+add('IFCSIUNIT(*,.LENGTHUNIT.,'+(U===1?'$':'.MILLI.')+',.METRE.)')+','+add('IFCSIUNIT(*,.PLANEANGLEUNIT.,$,.RADIAN.)')+'))'), pr=add('IFCPROJECT('+id()+",$,'T',$,$,$,$,("+ctx+'),'+un+')');
+  const pl0=add('IFCLOCALPLACEMENT($,'+ax+')'), bd=add('IFCBUILDING('+id()+",$,'B',$,$,"+pl0+',$,$,.ELEMENT.,$,$,$)'), sts=[];
+  m.levels.forEach(lv=>{ const at=add('IFCLOCALPLACEMENT('+pl0+','+add('IFCAXIS2PLACEMENT3D('+add('IFCCARTESIANPOINT((0.,0.,'+f(lv.z*U)+'))')+',$,$)')+')'), st=add('IFCBUILDINGSTOREY('+id()+",$,'"+lv.name+"',$,$,"+at+',$,$,.ELEMENT.,'+f(lv.z*U)+')'); sts.push(st); const el=[], sp=[];
+    lv.walls.forEach((w,wi)=>{ const h=(w.h||2.8)*U, A=T(w.a), B=T(w.b), M=w.m&&T(w.m), axis=w.m?line([A,M,B],[Object.assign([1,2,3],{arc:1})]):indexed([A,B]);
+      const ma=add('IFCMATERIAL('+"'Block',$,$)"), ls=add('IFCMATERIALLAYERSET(('+add('IFCMATERIALLAYER('+ma+','+f(w.t*U)+",$,'C',$,$,$)")+"),'B',$)"), us=add('IFCMATERIALLAYERSETUSAGE('+ls+',.AXIS2.,.POSITIVE.,'+f(-w.t*U/2)+',$)');
+      const d=[B[0]-A[0],B[1]-A[1]], len=Math.hypot(...d), u=[d[0]/len,d[1]/len], nn=[-u[1]*w.t*U/2,u[0]*w.t*U/2], c=(p,k)=>[p[0]+nn[0]*k,p[1]+nn[1]*k];
+      const body=add('IFCEXTRUDEDAREASOLID('+add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,'+indexed([c(A,1),c(B,1),c(B,-1),c(A,-1),c(A,1)])+')')+','+ax+','+Z+','+f(h)+')');
+      const e=add('IFCWALL('+id()+",$,'"+(w.name||'Wall '+(wi+1))+"',$,$,"+at+','+add('IFCPRODUCTDEFINITIONSHAPE($,$,('+add('IFCSHAPEREPRESENTATION('+ctx+",'Axis','Curve2D',("+axis+'))')+','+add('IFCSHAPEREPRESENTATION('+ctx+",'Body','SweptSolid',("+body+'))')+'))')+',$,.STANDARD.)'); el.push(e);
+      add('IFCRELASSOCIATESMATERIAL('+id()+',$,$,$,('+e+'),'+us+')');
+      (w.ops||[]).forEach(o=>{ const p=w.m?o.at&&T(o.at):[A[0]+u[0]*o.s*U,A[1]+u[1]*o.s*U], v=u, q=(s,k)=>[p[0]+v[0]*s*o.w/2*U+nn[0]*2*k,p[1]+v[1]*s*o.w/2*U+nn[1]*2*k], sill=o.kind==='door'?0:o.sill==null?0.9:o.sill;
+        const ps=add('IFCAXIS2PLACEMENT3D('+add('IFCCARTESIANPOINT((0.,0.,'+f(sill*U)+'))')+',$,$)'), bo=add('IFCEXTRUDEDAREASOLID('+add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,'+indexed([q(-1,-1),q(1,-1),q(1,1),q(-1,1),q(-1,-1)])+')')+','+ps+','+Z+','+f(o.h*U)+')');
+        const oe=add('IFCOPENINGELEMENT('+id()+",$,'O',$,$,"+at+','+add('IFCPRODUCTDEFINITIONSHAPE($,$,('+add('IFCSHAPEREPRESENTATION('+ctx+",'Body','SweptSolid',("+bo+'))')+'))')+',$,.OPENING.)'); add('IFCRELVOIDSELEMENT('+id()+',$,$,$,'+e+','+oe+')');
+        const de=add((o.kind==='door'?'IFCDOOR(':'IFCWINDOW(')+id()+",$,'"+o.kind+"',$,$,"+at+',$,$,'+f(o.h*U)+','+f(o.w*U)+',$,$,$)'); el.push(de); add('IFCRELFILLSELEMENT('+id()+',$,$,$,'+oe+','+de+')'); }); });
+    lv.rooms.forEach((r,k)=>{ const pts=[], segs=[]; const o=r.o; const real=o.map((p,i)=>Array.isArray(p)?i:-1).filter(i=>i>=0); o.forEach(p=>pts.push(T(Array.isArray(p)?p:p.m))); pts.push(pts[0].slice()); const N=o.length;
+      real.forEach(i=>{ if(i+1<N&&!Array.isArray(o[i+1])) segs.push(Object.assign([i+1,i+2,i+3],{arc:1})); else segs.push([i+1,i+2]); });
+      const solid=add('IFCEXTRUDEDAREASOLID('+(r.hole?add('IFCARBITRARYPROFILEDEFWITHVOIDS(.AREA.,$,'+line(pts,segs)+',('+r.hole.map(q=>indexed(q.concat([q[0]]).map(T))).join(',')+'))'):add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,'+line(pts,segs)+')'))+','+ax+','+Z+','+f((r.h||2.8)*U)+')');
+      sp.push(add('IFCSPACE('+id()+",$,'"+(r.no||String(k+1))+"',$,$,"+at+','+add('IFCPRODUCTDEFINITIONSHAPE($,$,('+add('IFCSHAPEREPRESENTATION('+ctx+",'Body','SweptSolid',("+solid+'))')+'))')+",'"+r.name+"',.ELEMENT.,.INTERNAL.,$)")); });
+    if(el.length) add('IFCRELCONTAINEDINSPATIALSTRUCTURE('+id()+',$,$,$,('+el.join(',')+'),'+st+')'); if(sp.length) add('IFCRELAGGREGATES('+id()+',$,$,$,'+st+',('+sp.join(',')+'))'); });
+  add('IFCRELAGGREGATES('+id()+',$,$,$,'+pr+',('+bd+'))'); add('IFCRELAGGREGATES('+id()+',$,$,$,'+bd+',('+sts.join(',')+'))');
+  return "ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION(('ViewDefinition [ReferenceView]'),'2;1');\nFILE_NAME('t.ifc','2026-12-01T00:00:00',(''),(''),'test','test','');\nFILE_SCHEMA(('IFC4'));\nENDSEC;\nDATA;\n"+L.join('\n')+"\nENDSEC;\nEND-ISO-10303-21;\n"; };

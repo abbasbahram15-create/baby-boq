@@ -1,0 +1,6 @@
+// The terms of the test (web_terms.js): the same twelve points in four languages, and only words that are true for a program without a browser
+const {test}=require('node:test'), A=require('node:assert'), {WEB_TERMS:T}=require('./web_src.js').web('web_terms.js');
+const L=['en','ar','ckb','tr'], plain=s=>s.replace(/<[^>]+>/g,' ').replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-0x660).replace(/[\u06f0-\u06f9]/g,c=>c.charCodeAt(0)-0x6f0), n=(s,re)=>(s.match(re)||[]).length;
+test('twelve points in every language, with the same list and the same numbers',()=>{ A.equal(T.v,1); for(const l of L){ A.equal(n(T[l],/<p><b>\d+\. /g),12,l); A.equal(n(T[l],/<li>/g),3,l); A.equal(n(T[l],/<h4>/g),1,l); A.equal(n(T[l],/<(\w+)[ >]/g),n(T[l],/<\/(\w+)>/g),l+': every mark is closed');
+  for(const w of ['14','7','2026','Frankfurt|فرانكفورت|فرانکفۆرت|Frankfurt','Supabase','Bawar Abbas','Documents','Downloads','Excel|إكسل','PDF']) A.match(plain(T[l]),new RegExp(w),l+' '+w); } });
+test('no word of a web page, of another product or of what this edition does not have; nothing of another language',()=>{ for(const l of L) A.doesNotMatch(plain(T[l]),/Claude|ChatGPT|browser|\btab\b|\blink\b|reload|username|متصفح|وێبگەڕ|tarayıcı|undefined/i,l); A.doesNotMatch(T.ar+T.ckb,/[a-z]{4,} [a-z]{4,} [a-z]{4,}/); A.doesNotMatch(T.ar,/[ەێۆڕڵ]/); A.match(T.ckb,/[ەێۆڕڵ]/); A.match(T.tr,/[ığş]/); });

@@ -1,0 +1,13 @@
+// The protected page, but the tests can still ask it: node tests_2a/pub_open.js IN.html (as built) OUT.html
+// Protecting gives every name inside the app a new one. So before that a list is put in that reaches each of them under its old name; window.__ev("text") looks there.
+const fs=require('fs'), path=require('path'), os=require('os'), cp=require('child_process'), acorn=require(path.join(__dirname,'..','tools','node_modules','acorn'));
+const [inp,out]=process.argv.slice(2); let html=fs.readFileSync(inp,'utf8'); const S=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]; if(S.length!==3) throw new Error('three scripts expected');
+const code=S[2][1], tail='\n})();\n', ast=acorn.parse(code,{ecmaVersion:'latest',sourceType:'script'}), body=ast.body[0].expression.callee.body.body, names=new Map(); if(!code.endsWith(tail)) throw new Error('the end of the app was not found');
+const pat=(p,k)=>{ if(!p) return; if(p.type==='Identifier') names.set(p.name,k); else if(p.type==='ObjectPattern') p.properties.forEach(x=>pat(x.value||x.argument,k)); else if(p.type==='ArrayPattern') p.elements.forEach(x=>pat(x,k)); else if(p.type==='AssignmentPattern') pat(p.left,k); else if(p.type==='RestElement') pat(p.argument,k); };
+for(const s of body){ if(s.type==='FunctionDeclaration'||s.type==='ClassDeclaration') names.set(s.id.name,s.type==='ClassDeclaration'?'const':'let'); else if(s.type==='VariableDeclaration') s.declarations.forEach(d=>pat(d.id,s.kind)); }
+(function vars(n){ if(!n||typeof n.type!=='string'||/Function/.test(n.type)) return; if(n.type==='VariableDeclaration'&&n.kind==='var') n.declarations.forEach(d=>pat(d.id,'var')); for(const k of Object.keys(n)){ const v=n[k]; if(Array.isArray(v)) v.forEach(vars); else if(v&&typeof v.type==='string') vars(v); } })({type:'Block',body});
+const list=[...names].map(([n,k])=>'get "'+n+'"(){return '+n+'}'+(k==='const'?'':',set "'+n+'"(v){'+n+'=v}')).join(',');
+html=html.slice(0,S[2].index)+'<script>'+code.slice(0,-tail.length)+'\n{ const sc={'+list+'}, ev=new Function("__sc","__t","with(__sc){ return eval(__t); }"); window.__ev=t=>ev(sc,t); }'+tail+'</script>'+html.slice(S[2].index+S[2][0].length);
+html=html.replace("'wasm-unsafe-eval'","'wasm-unsafe-eval' 'unsafe-eval'");
+const tmp=path.join(fs.mkdtempSync(path.join(os.tmpdir(),'puo-')),'in.html'); fs.writeFileSync(tmp,html);
+cp.execFileSync(process.execPath,[path.join(__dirname,'..','boq','scramble_web.js'),tmp,out],{stdio:['ignore','ignore','inherit'],env:Object.assign({},process.env,{SCRAMBLE_APP:path.join(__dirname,'scramble_kept.js')})}); fs.rmSync(path.dirname(tmp),{recursive:true,force:true}); console.log(names.size+' names');

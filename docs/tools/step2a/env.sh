@@ -1,0 +1,3 @@
+S=/tmp/claude-0/-home-user/81b36bfa-1f94-5408-85cc-af8716fdeaa2/scratchpad; A=/tmp/claude-0/-home-user/81b36bfa-1f94-5408-85cc-af8716fdeaa2/scratchpad/step2a/and; W=/tmp/claude-0/-home-user/81b36bfa-1f94-5408-85cc-af8716fdeaa2/scratchpad/wt/9ph/wrappers/android
+export PATH=/opt/gradle/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:/opt/android-sdk/build-tools/36.0.0:$PATH ANDROID_HOME=/opt/android-sdk ANDROID_SDK_ROOT=/opt/android-sdk ANDROID_AVD_HOME=$A/avd LC_ALL=C.UTF-8 GRADLE_USER_HOME=$A/gradle BABY_STAGE=$A/j7c3/wrappers/windows/stage.py
+export ANDROID_ADB_SERVER_PORT=18537 ANDROID_EMULATOR_HOME=$A/emu; SER=emulator-5570
